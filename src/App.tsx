@@ -1,0 +1,146 @@
+import { useMemo, useState } from 'react'
+import { GALLERIES, PROFILE, TABS, UPDATE_LOG } from './data/site'
+import { TabStrip } from './components/TabStrip'
+import { Window } from './components/Window'
+import { HomePanel } from './components/panels/HomePanel'
+import { GalleryPanel } from './components/panels/GalleryPanel'
+import type { TabId } from './types'
+import './App.css'
+
+function App() {
+  const [activeTab, setActiveTab] = useState<TabId>('home')
+
+  const mainPanel = useMemo(() => {
+    switch (activeTab) {
+      case 'home':
+        return <HomePanel />
+      case 'illustrations':
+        return (
+          <GalleryPanel
+            title="Illustrations"
+            intro="Personal and client work — inks, characters, editorial."
+            items={GALLERIES.illustrations}
+          />
+        )
+      case 'models3d':
+        return (
+          <GalleryPanel
+            title="3D Models"
+            intro="Props, materials, and environment blocks."
+            items={GALLERIES.models3d}
+          />
+        )
+      case 'graphic':
+        return (
+          <GalleryPanel
+            title="Graphic Design"
+            intro="Print, identity, and layout experiments."
+            items={GALLERIES.graphic}
+          />
+        )
+      case 'ui':
+        return (
+          <GalleryPanel
+            title="UI / Front-end Design"
+            intro="Interfaces, flows, and design systems."
+            items={GALLERIES.ui}
+          />
+        )
+      default:
+        return null
+    }
+  }, [activeTab])
+
+  const activeMeta = TABS.find((t) => t.id === activeTab)!
+
+  return (
+    <div className="desktop">
+      <div className="desktop__layout">
+        <Window title="MONOCHROME OS" className="desktop__main" showControls>
+          <TabStrip tabs={TABS} active={activeTab} onSelect={setActiveTab} />
+          <div
+            className="tab-panel"
+            role="tabpanel"
+            id={`panel-${activeTab}`}
+            aria-labelledby={`tab-${activeTab}`}
+          >
+            <p className="tab-panel__path" aria-hidden="true">
+              ~/portfolio/{activeMeta.fileName}
+            </p>
+            {mainPanel}
+          </div>
+        </Window>
+
+        <aside className="desktop__side">
+          <Window title="SITEMAP" width="100%">
+            <nav className="sitemap">
+              {TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  className={`sitemap__link ${
+                    tab.id === activeTab ? 'is-active' : ''
+                  }`}
+                  onClick={() => setActiveTab(tab.id)}
+                >
+                  <span className="sitemap__bullet" aria-hidden="true" />
+                  {tab.label}
+                </button>
+              ))}
+            </nav>
+          </Window>
+
+          <Window title="WIDGETS" width="100%">
+            <div className="widget-block dashed-box">
+              <p className="widget-block__label">NON-EXISTENT WEBRING</p>
+              <div className="widget-block__webring">
+                <button type="button">[ Previous ]</button>
+                <button type="button">[ Next ]</button>
+              </div>
+            </div>
+            <div className="update-log">
+              <p className="update-log__title">Updates.log</p>
+              <ul>
+                {UPDATE_LOG.map((entry) => (
+                  <li key={entry.date}>
+                    <span>{entry.date}:</span> {entry.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Window>
+        </aside>
+      </div>
+
+      <div className="desktop__dock">
+        <Window title="SOCIAL" className="dock-window">
+          <ul className="social-dock">
+            {PROFILE.links.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} target="_blank" rel="noreferrer">
+                  {link.label[0]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Window>
+
+        <Window title="embed.txt" className="dock-window dock-window--wide">
+          <code className="embed-snippet">
+            {`<a href="YOUR_URL">\n  <img src="BUTTON.gif" border="0">\n</a>`}
+          </code>
+        </Window>
+
+        <Window title="mascot.bmp" className="dock-window">
+          <pre className="ascii-mascot" aria-hidden="true">
+            {`  /\\_/\\
+ ( o.o )
+  > ^ <`}
+          </pre>
+        </Window>
+      </div>
+    </div>
+  )
+}
+
+export default App

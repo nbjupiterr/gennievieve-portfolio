@@ -1,0 +1,34 @@
+export type TabId =
+  | 'home'
+  | 'illustrations'
+  | 'models3d'
+  | 'graphic'
+  | 'ui'
+
+export type TabMeta = {
+  id: TabId
+  label: string
+  fileName: string
+}
+
+export type GalleryItem = {
+  id: string
+  title: string
+  year: string
+  tags: string[]
+  /** swap for real asset paths in /public or imports */
+  thumbUrl: string
+}
+
+export type Profile = {
+  name: string
+  handle: string
+  role: string
+  location: string
+  timezone: string
+  bio: string
+  avatarUrl: string
+  bannerUrl: string
+  tags: string[]
+  links: { label: string; href: string }[]
+}
