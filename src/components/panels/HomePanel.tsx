@@ -20,7 +20,7 @@ export function HomePanel() {
         />
       </div>
 
-      <h1 className="home-panel__headline">MONOCHROME OS</h1>
+      <h1 className="home-panel__headline">GENNIEVIEVE OS</h1>
 
       <div className="home-panel__grid">
         <aside className="home-panel__thumbs" aria-label="Featured thumbnails">

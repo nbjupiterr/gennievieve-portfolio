@@ -1,6 +1,8 @@
-# MONOCHROME OS — one-page portfolio
+# Gennievieve — one-page portfolio
 
-Retro **desktop / pop-up tab** portfolio inspired by monochrome OS mockups. Built with **Vite + React + TypeScript**.
+Retro **desktop / pop-up tab** portfolio. Built with **Vite + React + TypeScript**.
+
+Repo: [github.com/nbjupiterr/gennievieve-portfolio](https://github.com/nbjupiterr/gennievieve-portfolio)
 
 ## Run locally
 
@@ -23,7 +25,7 @@ npm run dev
 ```mermaid
 flowchart TB
   Desktop[Desktop grid background]
-  Main[Main Window: MONOCHROME OS]
+  Main[Main Window: GENNIEVIEVE OS]
   Tabs[TabStrip: 5 sections]
   Panels[Tab panels: Home + 4 galleries]
   Side[Sitemap + Widgets windows]

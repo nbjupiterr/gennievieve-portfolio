@@ -9,8 +9,8 @@ export const TABS: TabMeta[] = [
 ]
 
 export const PROFILE: Profile = {
-  name: 'Your Name',
-  handle: '@your_handle',
+  name: 'Gennievieve',
+  handle: '@gennievieve',
   role: 'Designer · Illustrator · Developer',
   location: 'City, Country',
   timezone: 'GMT+8',

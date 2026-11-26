@@ -56,7 +56,7 @@ function App() {
   return (
     <div className="desktop">
       <div className="desktop__layout">
-        <Window title="MONOCHROME OS" className="desktop__main" showControls>
+        <Window title="GENNIEVIEVE OS" className="desktop__main" showControls>
           <TabStrip tabs={TABS} active={activeTab} onSelect={setActiveTab} />
           <div
             className="tab-panel"
