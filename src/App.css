@@ -29,12 +29,19 @@
 }
 
 .desktop__dock {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: center;
+  display: grid;
+  width: 100%;
+  gap: 16px;
   max-width: 1180px;
-  margin: 20px auto 0;
+  margin: 16px auto 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+  .desktop__dock {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
 }
 
 /* —— Window chrome —— */
@@ -435,13 +442,12 @@
 
 /* —— Dock —— */
 .dock-window {
-  flex: 0 1 auto;
-  min-width: 120px;
+  width: 100%;
+  min-width: 0;
 }
 
 .dock-window--wide {
-  flex: 1 1 280px;
-  max-width: 420px;
+  min-width: 0;
 }
 
 .social-dock {
