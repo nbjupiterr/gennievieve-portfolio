@@ -275,6 +275,16 @@
   padding: 2px 0;
 }
 
+.meta-table a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.meta-clock {
+  font-variant-numeric: tabular-nums;
+}
+
 .home-panel__bio {
   margin: 0 0 12px;
   white-space: pre-wrap;

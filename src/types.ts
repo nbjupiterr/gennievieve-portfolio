@@ -23,9 +23,11 @@ export type GalleryItem = {
 export type Profile = {
   name: string
   handle: string
+  handleUrl: string
   role: string
   location: string
-  timezone: string
+  timeZoneIana: string
+  timeZoneLabel: string
   bio: string
   avatarUrl: string
   avatarIdleUrl: string

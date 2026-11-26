@@ -10,10 +10,12 @@ export const TABS: TabMeta[] = [
 
 export const PROFILE: Profile = {
   name: 'Gennievieve Begonia',
-  handle: '@gennievieve',
+  handle: '@gennievievebegonia',
+  handleUrl: 'https://www.linkedin.com/in/gennievievebegonia/',
   role: 'Designer · Illustrator · Developer',
-  location: 'City, Country',
-  timezone: 'GMT+8',
+  location: 'Quezon City, Philippines',
+  timeZoneIana: 'Asia/Manila',
+  timeZoneLabel: 'GMT+8',
   bio: `Lorem ipsum filler for now. Swap this in src/data/site.ts with your real about text — 
 keep the retro OS vibe: short paragraphs, status lines, cred links.`,
   avatarUrl: '/1by1.png',
