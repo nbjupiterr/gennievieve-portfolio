@@ -14,13 +14,13 @@ export function HomePanel() {
         <img
           className="home-panel__avatar"
           src={PROFILE.avatarUrl}
-          alt=""
+          alt="Gennievieve Begonia"
           width={96}
           height={96}
         />
       </div>
 
-      <h1 className="home-panel__headline">GENNIEVIEVE OS</h1>
+      <h1 className="home-panel__headline">Gennievieve&apos;s Portfolio</h1>
 
       <div className="home-panel__grid">
         <aside className="home-panel__thumbs" aria-label="Featured thumbnails">

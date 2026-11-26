@@ -1,4 +1,4 @@
-# Gennievieve — one-page portfolio
+# Gennievieve's Portfolio
 
 Retro **desktop / pop-up tab** portfolio. Built with **Vite + React + TypeScript**.
 
@@ -25,7 +25,7 @@ npm run dev
 ```mermaid
 flowchart TB
   Desktop[Desktop grid background]
-  Main[Main Window: GENNIEVIEVE OS]
+  Main[Main Window: Gennievieve's Portfolio]
   Tabs[TabStrip: 5 sections]
   Panels[Tab panels: Home + 4 galleries]
   Side[Sitemap + Widgets windows]

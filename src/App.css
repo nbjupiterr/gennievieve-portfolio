@@ -160,7 +160,6 @@
   border-radius: 50%;
   object-fit: cover;
   background: #fff;
-  filter: grayscale(1);
 }
 
 .home-panel__headline {
