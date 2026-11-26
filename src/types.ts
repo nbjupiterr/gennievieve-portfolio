@@ -28,6 +28,7 @@ export type Profile = {
   timezone: string
   bio: string
   avatarUrl: string
+  avatarIdleUrl: string
   bannerUrl: string
   tags: string[]
   links: { label: string; href: string }[]

@@ -1,4 +1,5 @@
 import { PROFILE } from '../../data/site'
+import { ProfileAvatar } from '../ProfileAvatar'
 
 export function HomePanel() {
   return (
@@ -11,12 +12,10 @@ export function HomePanel() {
           width={900}
           height={240}
         />
-        <img
-          className="home-panel__avatar"
-          src={PROFILE.avatarUrl}
+        <ProfileAvatar
+          idleSrc={PROFILE.avatarIdleUrl}
+          activeSrc={PROFILE.avatarUrl}
           alt="Gennievieve Begonia"
-          width={96}
-          height={96}
         />
       </div>
 

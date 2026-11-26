@@ -16,7 +16,8 @@ export const PROFILE: Profile = {
   timezone: 'GMT+8',
   bio: `Lorem ipsum filler for now. Swap this in src/data/site.ts with your real about text — 
 keep the retro OS vibe: short paragraphs, status lines, cred links.`,
-  avatarUrl: '/profile.png',
+  avatarUrl: '/1by1.png',
+  avatarIdleUrl: '/profile-idle.png',
   bannerUrl:
     'https://images.unsplash.com/photo-1514539075450-4596fab16c49?w=1200&h=320&fit=crop&sat=-100',
   tags: ['illustration', '3d', 'print', 'ui', 'front-end'],
