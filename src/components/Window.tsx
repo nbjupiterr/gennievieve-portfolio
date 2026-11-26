@@ -27,7 +27,9 @@ export function Window({
           <div className="os-window__controls" aria-hidden="true">
             <span className="os-btn os-btn--min" title="Minimize" />
             <span className="os-btn os-btn--max" title="Maximize" />
-            <span className="os-btn os-btn--close" title="Close" />
+            <span className="os-btn os-btn--close" title="Close">
+              ×
+            </span>
           </div>
         )}
       </header>

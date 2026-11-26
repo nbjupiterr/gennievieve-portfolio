@@ -24,9 +24,21 @@ keep the retro OS vibe: short paragraphs, status lines, cred links.`,
     'https://images.unsplash.com/photo-1514539075450-4596fab16c49?w=1200&h=320&fit=crop&sat=-100',
   tags: ['illustration', '3d', 'print', 'ui', 'front-end'],
   links: [
-    { label: 'Email', href: 'mailto:hello@example.com' },
-    { label: 'GitHub', href: 'https://github.com' },
-    { label: 'Behance', href: 'https://behance.net' },
+    {
+      label: 'Email',
+      href: 'mailto:begonia.gennievieve.cerafica@gmail.com',
+      icon: 'email',
+    },
+    {
+      label: 'GitHub',
+      href: 'https://github.com/nbjupiterr',
+      icon: 'github',
+    },
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/gennievievebegonia/',
+      icon: 'linkedin',
+    },
   ],
 }
 

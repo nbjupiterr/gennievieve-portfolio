@@ -11,6 +11,8 @@ export type TabMeta = {
   fileName: string
 }
 
+export type SocialIconId = 'email' | 'github' | 'linkedin'
+
 export type GalleryItem = {
   id: string
   title: string
@@ -33,5 +35,5 @@ export type Profile = {
   avatarIdleUrl: string
   bannerUrl: string
   tags: string[]
-  links: { label: string; href: string }[]
+  links: { label: string; href: string; icon: SocialIconId }[]
 }

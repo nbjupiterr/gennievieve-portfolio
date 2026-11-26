@@ -84,7 +84,15 @@
 }
 
 .os-btn--close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: #f4f4f4;
+  color: #0a0a0a;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 700;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 .os-window__body {
@@ -477,8 +485,18 @@
   border: 2px solid #0a0a0a;
   border-radius: 50%;
   text-decoration: none;
-  font-weight: 600;
+  color: #0a0a0a;
   background: #fff;
+}
+
+.social-dock a:hover {
+  background: #e8e8e8;
+}
+
+.social-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
 }
 
 .embed-snippet {

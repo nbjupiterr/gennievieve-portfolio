@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { GALLERIES, PROFILE, TABS, UPDATE_LOG } from './data/site'
+import { SocialIcon } from './components/SocialIcon'
 import { TabStrip } from './components/TabStrip'
 import { Window } from './components/Window'
 import { HomePanel } from './components/panels/HomePanel'
@@ -117,8 +118,13 @@ function App() {
           <ul className="social-dock">
             {PROFILE.links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} target="_blank" rel="noreferrer">
-                  {link.label[0]}
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={link.label}
+                >
+                  <SocialIcon icon={link.icon} />
                 </a>
               </li>
             ))}
