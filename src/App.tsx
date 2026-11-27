@@ -177,6 +177,7 @@ function App() {
             title={activeMeta.fileName}
             className="tab-popup"
             showControls
+            onClose={closePopup}
           >
             <div
               className="tab-panel tab-panel--popup"

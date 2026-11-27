@@ -51,9 +51,23 @@ export function GalleryLightbox({ item, onClose }: GalleryLightboxProps) {
               type="button"
               className="os-btn os-btn--close gallery-lightbox__close"
               title="Close"
+              aria-label="Close lightbox"
               onClick={onClose}
             >
-              ×
+              <svg
+                className="os-btn__x"
+                viewBox="0 0 10 10"
+                width="7"
+                height="7"
+                aria-hidden="true"
+              >
+                <path
+                  d="M1 1 9 9M9 1 1 9"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+              </svg>
             </button>
           </div>
         </header>
