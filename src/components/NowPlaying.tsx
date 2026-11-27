@@ -5,7 +5,6 @@ export function NowPlaying() {
 
   return (
     <section className="now-playing" aria-label="Now playing">
-      <p className="now-playing__label">{playlistTitle}</p>
       <div className="now-playing__embed">
         <iframe
           title={`Spotify — ${playlistTitle}`}
