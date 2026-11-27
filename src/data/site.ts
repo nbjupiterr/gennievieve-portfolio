@@ -20,8 +20,7 @@ export const PROFILE: Profile = {
 short lines, tags, and links work best in this layout.`,
   avatarUrl: '/1by1.png',
   avatarIdleUrl: '/profile-idle.png',
-  bannerUrl:
-    'https://images.unsplash.com/photo-1514539075450-4596fab16c49?w=1200&h=320&fit=crop&sat=-100',
+  bannerUrl: '/cover.jpeg',
   tags: ['illustration', '3d', 'print', 'ui', 'front-end'],
   links: [
     {

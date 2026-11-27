@@ -11,9 +11,9 @@ export function HomePanel() {
           <img
             className="home-panel__banner"
             src={PROFILE.bannerUrl}
-            alt=""
-            width={900}
-            height={240}
+            alt={`${PROFILE.name} profile banner`}
+            width={1280}
+            height={720}
           />
           <ProfileAvatar
             idleSrc={PROFILE.avatarIdleUrl}
