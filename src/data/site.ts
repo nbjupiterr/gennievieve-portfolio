@@ -102,7 +102,6 @@ const MODELS_3D_FILES = [
   'Screenshot 2026-11-27 at 8.46.20\u202fAM.png',
   'Screenshot 2026-11-27 at 8.46.50\u202fAM.png',
   'Screenshot 2026-11-27 at 8.47.31\u202fAM.png',
-  'Screenshot 2026-11-27 at 8.48.06\u202fAM.png',
   'Screenshot 2026-11-27 at 8.48.14\u202fAM.png',
   'Screenshot 2026-11-27 at 8.48.57\u202fAM.png',
   'Screenshot 2026-11-27 at 8.49.36\u202fAM.png',
