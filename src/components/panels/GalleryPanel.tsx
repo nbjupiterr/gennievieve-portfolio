@@ -40,7 +40,7 @@ export function GalleryPanel({
   const [gridSize, setGridSize] = useState({ width: 0, height: 0 })
 
   const urls = useMemo(() => slice.map((item) => item.thumbUrl), [slice])
-  const aspects = useImageAspects(urls)
+  const { aspects, ready: aspectsReady } = useImageAspects(urls)
   const layout = useGalleryPackedLayout(
     slice,
     aspects,
@@ -49,8 +49,8 @@ export function GalleryPanel({
     maxPerRow,
   )
 
-  const aspectsReady =
-    slice.length > 0 && slice.every((item) => aspects[item.thumbUrl] != null)
+  const layoutReady =
+    aspectsReady && layout != null && gridSize.width > 0 && gridSize.height > 0
 
   useEffect(() => {
     const node = gridRef.current
@@ -104,77 +104,71 @@ export function GalleryPanel({
 
       <div
         ref={gridRef}
-        className={`gallery-grid${aspectsReady && layout ? ' gallery-grid--packed' : ''}`}
+        className={`gallery-grid${
+          layoutReady ? ' gallery-grid--packed gallery-grid--ready' : ''
+        }${!layoutReady ? ' gallery-grid--loading' : ''}`}
       >
-        {layout && aspectsReady ? (
-          layout.rows.map((row, rowIndex) => (
-            <ul
-              key={rowIndex}
-              className="gallery-row gallery-row--packed"
-              style={{
-                height: row.rowHeight,
-                gap: row.colGap,
-              }}
-              role="list"
-            >
-              {row.cards.map(({ item, width, imageHeight }) => (
-                <li
-                  key={item.id}
-                  className="gallery-card gallery-card--packed"
-                  style={{ width, height: row.rowHeight }}
-                >
-                  <button
-                    type="button"
-                    className="gallery-card__open"
-                    onClick={() => setActiveItem(item)}
+        {!layoutReady ? (
+          <div
+            className="gallery-grid__loader"
+            role="status"
+            aria-busy="true"
+            aria-live="polite"
+          >
+            <span className="visually-hidden">Loading gallery images</span>
+            <span className="gallery-grid__loader-track" aria-hidden="true">
+              {slice.map((item) => (
+                <span key={item.id} className="gallery-skeleton" />
+              ))}
+            </span>
+          </div>
+        ) : null}
+        {layoutReady && layout
+          ? layout.rows.map((row, rowIndex) => (
+              <ul
+                key={rowIndex}
+                className="gallery-row gallery-row--packed"
+                style={{
+                  height: row.rowHeight,
+                  gap: row.colGap,
+                }}
+                role="list"
+              >
+                {row.cards.map(({ item, width, imageHeight }) => (
+                  <li
+                    key={item.id}
+                    className="gallery-card gallery-card--packed"
+                    style={{ width, height: row.rowHeight }}
                   >
-                    <span className="gallery-card__media">
-                      <img
-                        src={item.thumbUrl}
-                        alt={item.title}
-                        width={Math.round(width)}
-                        height={Math.round(imageHeight)}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <span className="gallery-card__overlay" aria-hidden="true">
-                        <span className="gallery-card__overlay-title">
-                          {item.title}
+                    <button
+                      type="button"
+                      className="gallery-card__open"
+                      onClick={() => setActiveItem(item)}
+                    >
+                      <span className="gallery-card__media">
+                        <img
+                          src={item.thumbUrl}
+                          alt={item.title}
+                          width={Math.round(width)}
+                          height={Math.round(imageHeight)}
+                          loading="eager"
+                          decoding="async"
+                        />
+                        <span
+                          className="gallery-card__overlay"
+                          aria-hidden="true"
+                        >
+                          <span className="gallery-card__overlay-title">
+                            {item.title}
+                          </span>
                         </span>
                       </span>
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ))
-        ) : (
-          <ul className="gallery-row gallery-row--fallback" role="list">
-            {slice.map((item) => (
-              <li key={item.id} className="gallery-card">
-                <button
-                  type="button"
-                  className="gallery-card__open"
-                  onClick={() => setActiveItem(item)}
-                >
-                  <span className="gallery-card__media">
-                    <img
-                      src={item.thumbUrl}
-                      alt={item.title}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span className="gallery-card__overlay" aria-hidden="true">
-                      <span className="gallery-card__overlay-title">
-                        {item.title}
-                      </span>
-                    </span>
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ))
+          : null}
       </div>
 
       <GalleryLightbox

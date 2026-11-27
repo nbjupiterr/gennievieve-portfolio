@@ -10,11 +10,24 @@ import './App.css'
 
 function App() {
   const [activeTab, setActiveTab] = useState<TabId>('home')
+  const [tabOpen, setTabOpen] = useState(false)
 
-  const mainPanel = useMemo(() => {
-    switch (activeTab) {
-      case 'home':
-        return <HomePanel />
+  const popupTab = tabOpen && activeTab !== 'home' ? activeTab : null
+  const activeMeta = TABS.find((t) => t.id === (popupTab ?? activeTab))!
+
+  const openTab = (id: TabId) => {
+    setActiveTab(id)
+    setTabOpen(id !== 'home')
+  }
+
+  const closePopup = () => {
+    setTabOpen(false)
+    setActiveTab('home')
+  }
+
+  const popupPanel = useMemo(() => {
+    if (!popupTab) return null
+    switch (popupTab) {
       case 'illustrations':
         return (
           <GalleryPanel
@@ -60,22 +73,22 @@ function App() {
       default:
         return null
     }
-  }, [activeTab])
+  }, [popupTab])
 
   return (
     <div className="desktop">
       <div className="desktop__layout">
         <Window title="portfolio" className="desktop__main" showControls>
           <div className="tab-shell main-fit">
-            <TabStrip tabs={TABS} active={activeTab} onSelect={setActiveTab} />
+            <TabStrip tabs={TABS} active={activeTab} onSelect={openTab} />
             <div
-              className="tab-panel"
+              className="tab-panel tab-panel--profile"
               role="tabpanel"
-              id={`panel-${activeTab}`}
-              aria-labelledby={`tab-${activeTab}`}
+              id="panel-home"
+              aria-labelledby="tab-home"
             >
-              <div key={activeTab} className="tab-panel__content">
-                {mainPanel}
+              <div className="tab-panel__content tab-panel__content--profile">
+                <HomePanel />
               </div>
             </div>
           </div>
@@ -91,7 +104,7 @@ function App() {
                   className={`sitemap__link ${
                     tab.id === activeTab ? 'is-active' : ''
                   }`}
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => openTab(tab.id)}
                 >
                   <span className="sitemap__bullet" aria-hidden="true" />
                   {tab.label}
@@ -154,6 +167,34 @@ function App() {
           </p>
         </Window>
       </div>
+
+      {popupTab ? (
+        <div className="tab-popup-layer" role="presentation">
+          <button
+            type="button"
+            className="tab-popup-layer__scrim"
+            aria-label="Close section window"
+            onClick={closePopup}
+          />
+          <Window
+            key={popupTab}
+            title={activeMeta.fileName}
+            className="tab-popup"
+            showControls
+          >
+            <div
+              className="tab-panel tab-panel--popup"
+              role="tabpanel"
+              id={`panel-${popupTab}`}
+              aria-labelledby={`tab-${popupTab}`}
+            >
+              <div key={popupTab} className="tab-panel__content">
+                {popupPanel}
+              </div>
+            </div>
+          </Window>
+        </div>
+      ) : null}
     </div>
   )
 }
