@@ -122,6 +122,7 @@ export const TOOL_APPS: ToolApp[] = [
   { id: 'figma', name: 'Figma' },
   { id: 'framer', name: 'Framer' },
   { id: 'sketchup', name: 'SketchUp' },
+  { id: 'clip-studio-paint', name: 'Clip Studio Paint' },
 ]
 
 export const GALLERIES: Record<

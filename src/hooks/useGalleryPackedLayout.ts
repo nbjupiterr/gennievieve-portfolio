@@ -2,8 +2,8 @@ import { useMemo } from 'react'
 import type { GalleryItem } from '../types'
 
 export const GALLERY_META_H = 0
-export const GALLERY_COL_GAP = 4
-export const GALLERY_ROW_GAP = 8
+export const GALLERY_COL_GAP = 12
+export const GALLERY_ROW_GAP = 14
 const MAX_PER_ROW = 4
 
 export type PackedCardLayout = {

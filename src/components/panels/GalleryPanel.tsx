@@ -78,23 +78,13 @@ export function GalleryPanel({
     return () => observer.disconnect()
   }, [items.length, scrollable])
 
-  return (
-    <div className="panel gallery-panel">
-      <header className="gallery-panel__header">
-        <div className="gallery-panel__header-text">
-          <h2>{title}</h2>
-          <p>{intro}</p>
-        </div>
-      </header>
-
-      <div
-        ref={gridRef}
-        className={`gallery-grid${
-          scrollable ? ' gallery-grid--scrollable' : ''
-        }${
-          layoutReady ? ' gallery-grid--packed gallery-grid--ready' : ''
-        }${!layoutReady ? ' gallery-grid--loading' : ''}`}
-      >
+  const grid = (
+    <div
+      ref={gridRef}
+      className={`gallery-grid${
+        layoutReady ? ' gallery-grid--packed gallery-grid--ready' : ''
+      }${!layoutReady ? ' gallery-grid--loading' : ''}`}
+    >
         {!layoutReady ? (
           <div
             className="gallery-grid__loader"
@@ -156,7 +146,35 @@ export function GalleryPanel({
               </ul>
             ))
           : null}
+    </div>
+  )
+
+  const header = (
+    <header className="gallery-panel__header">
+      <div className="gallery-panel__header-text">
+        <h2>{title}</h2>
+        <p>{intro}</p>
       </div>
+    </header>
+  )
+
+  return (
+    <div
+      className={`panel gallery-panel${
+        scrollable ? ' gallery-panel--scroll' : ''
+      }`.trim()}
+    >
+      {scrollable ? (
+        <div className="gallery-panel__scroll">
+          {header}
+          {grid}
+        </div>
+      ) : (
+        <>
+          {header}
+          {grid}
+        </>
+      )}
 
       <GalleryLightbox
         item={activeItem}

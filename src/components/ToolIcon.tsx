@@ -15,6 +15,7 @@ const ASSET_ICONS: Record<string, string> = {
   procreate: '/tools/procreate.png',
   'ibis-paint': '/tools/ibis-paint.svg',
   capcut: '/tools/capcut.svg',
+  'clip-studio-paint': '/tools/clip-studio-paint.png',
 }
 
 export function ToolIcon({ id }: ToolIconProps) {

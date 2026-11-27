@@ -9,12 +9,14 @@
   --ink: #141414;
   --on-accent: #ffffff;
   --overlay: rgba(20, 20, 20, 0.55);
-  --radius-sm: 14px;
-  --radius-md: 22px;
-  --radius-lg: 28px;
-  --radius-xl: 36px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
   --radius-pill: 999px;
   --space-gap: 18px;
+  --gallery-col-gap: 12px;
+  --gallery-row-gap: 14px;
   --shadow-window: 0 14px 40px rgba(0, 0, 0, 0.16);
   --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.1);
   --shadow-chip: 0 2px 12px rgba(0, 0, 0, 0.08);
