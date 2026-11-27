@@ -79,7 +79,7 @@ export function HomePanel() {
           <div className="tag-row">
             {PROFILE.tags.map((tag) => (
               <span key={tag} className="tag-chip">
-                [{tag}]
+                {tag}
               </span>
             ))}
           </div>

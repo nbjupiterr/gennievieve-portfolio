@@ -1,3 +1,15 @@
+:root {
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+  --space-gap: 20px;
+  --shadow-window:
+    0 16px 40px rgba(10, 10, 10, 0.1), 3px 3px 0 #0a0a0a;
+  --shadow-soft: 0 8px 20px rgba(10, 10, 10, 0.06);
+}
+
 *,
 *::before,
 *::after {
@@ -6,11 +18,14 @@
 
 html {
   -webkit-font-smoothing: antialiased;
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
+  height: 100%;
+  overflow: hidden;
   font-family: 'IBM Plex Mono', ui-monospace, monospace;
   font-size: 14px;
   line-height: 1.45;
@@ -19,7 +34,8 @@ body {
 }
 
 #root {
-  min-height: 100vh;
+  height: 100%;
+  overflow: hidden;
 }
 
 img {

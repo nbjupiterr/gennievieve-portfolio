@@ -58,17 +58,19 @@ function App() {
     <div className="desktop">
       <div className="desktop__layout">
         <Window title="Gennievieve's Portfolio" className="desktop__main" showControls>
-          <TabStrip tabs={TABS} active={activeTab} onSelect={setActiveTab} />
-          <div
-            className="tab-panel"
-            role="tabpanel"
-            id={`panel-${activeTab}`}
-            aria-labelledby={`tab-${activeTab}`}
-          >
-            <p className="tab-panel__path" aria-hidden="true">
-              ~/portfolio/{activeMeta.fileName}
-            </p>
-            {mainPanel}
+          <div className="tab-shell">
+            <TabStrip tabs={TABS} active={activeTab} onSelect={setActiveTab} />
+            <div
+              className="tab-panel"
+              role="tabpanel"
+              id={`panel-${activeTab}`}
+              aria-labelledby={`tab-${activeTab}`}
+            >
+              <p className="tab-panel__path" aria-hidden="true">
+                ~/portfolio/{activeMeta.fileName}
+              </p>
+              {mainPanel}
+            </div>
           </div>
         </Window>
 
