@@ -1,17 +1,17 @@
-import { siFigma, siFramer, siSketchup } from 'simple-icons'
+import { siFramer, siSketchup } from 'simple-icons'
 
 type ToolIconProps = {
   id: string
 }
 
 const SIMPLE_ICONS = {
-  figma: siFigma,
   framer: siFramer,
   sketchup: siSketchup,
 } as const
 
 const ASSET_ICONS: Record<string, string> = {
   canva: '/tools/canva.svg',
+  figma: '/tools/figma.svg',
   procreate: '/tools/procreate.png',
   'ibis-paint': '/tools/ibis-paint.svg',
   capcut: '/tools/capcut.svg',
@@ -35,8 +35,14 @@ export function ToolIcon({ id }: ToolIconProps) {
 
   const src = ASSET_ICONS[id]
   if (src) {
+    const rounded = id === 'ibis-paint'
     return (
-      <img src={src} alt="" className="tool-icon__img" decoding="async" />
+      <img
+        src={src}
+        alt=""
+        className={`tool-icon__img${rounded ? ' tool-icon__img--rounded' : ''}`}
+        decoding="async"
+      />
     )
   }
 

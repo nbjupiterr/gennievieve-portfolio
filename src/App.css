@@ -702,6 +702,10 @@
   object-fit: contain;
 }
 
+.tool-icon__img--rounded {
+  border-radius: 22%;
+}
+
 .meta-table {
   width: 100%;
   border-collapse: collapse;
