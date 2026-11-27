@@ -1317,6 +1317,155 @@
 }
 
 /* —— Sidebar —— */
+.now-playing {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.now-playing__main {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.now-playing__art-wrap {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+}
+
+.now-playing__disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  animation: now-playing-spin 7s linear infinite;
+  background:
+    conic-gradient(
+      from 210deg,
+      rgba(255, 255, 255, 0.22),
+      transparent 35%,
+      rgba(255, 255, 255, 0.08) 55%,
+      transparent 75%
+    ),
+    repeating-radial-gradient(
+      circle at center,
+      rgba(0, 0, 0, 0.04) 0 1px,
+      transparent 1px 3px
+    ),
+    radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.2), transparent 48%),
+    linear-gradient(145deg, #1c1c1c, #4a4a4a 55%, #2a2a2a);
+}
+
+.now-playing__disc-label {
+  position: absolute;
+  inset: 20%;
+  width: 60%;
+  height: 60%;
+  margin: auto;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 0 8px rgba(0, 0, 0, 0.25);
+}
+
+.now-playing__disc-hole {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.22),
+    0 0 0 1px rgba(0, 0, 0, 0.08);
+  z-index: 1;
+}
+
+@keyframes now-playing-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .now-playing__disc {
+    animation: none;
+  }
+}
+
+.now-playing__meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.now-playing__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.now-playing__link:hover .now-playing__track {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.now-playing__track {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.now-playing__artist {
+  margin: 4px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.75;
+  line-height: 1.25;
+}
+
+.now-playing__album {
+  margin: 2px 0 0;
+  font-size: 11px;
+  opacity: 0.55;
+  line-height: 1.25;
+}
+
+.now-playing__progress {
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--muted);
+  overflow: hidden;
+}
+
+.now-playing__progress-fill {
+  display: block;
+  width: 38%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  opacity: 0.85;
+}
+
+.now-playing__note {
+  margin: 0;
+  font-size: 10px;
+  text-align: center;
+  opacity: 0.6;
+  line-height: 1.35;
+}
+
 .sitemap {
   display: flex;
   flex-direction: column;

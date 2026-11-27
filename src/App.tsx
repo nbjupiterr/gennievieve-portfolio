@@ -9,6 +9,7 @@ import {
   UPDATE_LOG,
 } from './data/site'
 import { MetaClock } from './components/MetaClock'
+import { NowPlaying } from './components/NowPlaying'
 import { SocialIcon } from './components/SocialIcon'
 import { TabStrip } from './components/TabStrip'
 import { Window } from './components/Window'
@@ -114,27 +115,12 @@ function App() {
         </Window>
 
         <aside className="desktop__side">
-          <Window title="nav" width="100%">
-            <nav className="sitemap">
-              {TABS.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  className={`sitemap__link ${
-                    tab.id === activeTab ? 'is-active' : ''
-                  }`}
-                  onClick={() => openTab(tab.id)}
-                >
-                  <span className="sitemap__bullet" aria-hidden="true" />
-                  {tab.label}
-                </button>
-              ))}
-            </nav>
+          <Window title="now playing" width="100%">
+            <NowPlaying />
           </Window>
 
           <Window title="extras" className="desktop__side-extras" width="100%">
             <div className="widget-block widget-block--clock">
-              <p className="widget-block__label">time</p>
               <p className="extras-clock">
                 <MetaClock
                   timeZone={PROFILE.timeZoneIana}

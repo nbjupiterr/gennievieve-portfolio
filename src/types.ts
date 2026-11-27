@@ -28,6 +28,7 @@ export type Profile = {
   handleUrl: string
   role: string
   location: string
+  university: string
   timeZoneIana: string
   timeZoneLabel: string
   bio: string

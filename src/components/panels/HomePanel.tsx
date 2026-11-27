@@ -46,6 +46,10 @@ export function HomePanel() {
                   <th scope="row">loc</th>
                   <td>{PROFILE.location}</td>
                 </tr>
+                <tr>
+                  <th scope="row">univ</th>
+                  <td>{PROFILE.university}</td>
+                </tr>
               </tbody>
             </table>
           </div>

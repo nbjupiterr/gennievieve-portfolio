@@ -14,6 +14,7 @@ export const PROFILE: Profile = {
   handleUrl: 'https://www.linkedin.com/in/gennievieve-begonia-a07402410/',
   role: 'Digital Artist · UI Design · Front-end Developer',
   location: 'Quezon City, Philippines',
+  university: 'Quezon City University',
   timeZoneIana: 'Asia/Manila',
   timeZoneLabel: 'GMT+8',
   bio: `Digital artist, UI designer, and front-end developer with 100+ illustration commissions and internship experience in 3D modeling (SketchUp) and graphic design at Hytec Power Inc. I ship responsive sites with HTML, CSS, TypeScript, and Next.js, and design flows in Figma.`,
@@ -51,6 +52,25 @@ export const PROFILE: Profile = {
 
 /** Served from /public — Begonia_Gennievieve_Resume.pdf */
 export const RESUME_PDF = '/resume.pdf'
+
+export type NowPlayingTrack = {
+  title: string
+  artist: string
+  album?: string
+  coverUrl: string
+  href?: string
+  /** Mood line under the faux progress bar — edit anytime. */
+  note: string
+}
+
+export const NOW_PLAYING: NowPlayingTrack = {
+  title: 'Touch',
+  artist: 'Ado',
+  album: '残夢',
+  coverUrl: '/cover.jpeg',
+  href: 'https://open.spotify.com/',
+  note: 'focus playlist · commissions open',
+}
 
 function publicAsset(folder: string, filename: string) {
   return `/${folder}/${encodeURIComponent(filename)}`
