@@ -1,7 +1,7 @@
 import type { GalleryItem, Profile, TabMeta } from '../types'
 
 export const TABS: TabMeta[] = [
-  { id: 'home', label: 'Home', fileName: 'about.me' },
+  { id: 'home', label: 'Profile', fileName: 'about.me' },
   { id: 'illustrations', label: 'Illustrations', fileName: 'illus.dir' },
   { id: 'models3d', label: '3D Models', fileName: 'models.obj' },
   { id: 'graphic', label: 'Graphic Design', fileName: 'print.psd' },
