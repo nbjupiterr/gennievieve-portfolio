@@ -137,7 +137,7 @@ function App() {
         <Window title="info…" className="dock-window dock-window--wide">
           <p className="dock-note">
             Designer · illustrator · front-end. Quezon City — building in
-            monochrome, rounded chrome, and thick borders.
+            monochrome, rounded chrome, and soft shadows.
           </p>
         </Window>
 
