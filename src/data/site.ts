@@ -17,7 +17,7 @@ export const PROFILE: Profile = {
   timeZoneIana: 'Asia/Manila',
   timeZoneLabel: 'GMT+8',
   bio: `Lorem ipsum filler for now. Swap this in src/data/site.ts with your real about text — 
-keep the retro OS vibe: short paragraphs, status lines, cred links.`,
+short lines, tags, and links work best in this layout.`,
   avatarUrl: '/1by1.png',
   avatarIdleUrl: '/profile-idle.png',
   bannerUrl:
@@ -42,109 +42,112 @@ keep the retro OS vibe: short paragraphs, status lines, cred links.`,
   ],
 }
 
+function publicAsset(folder: string, filename: string) {
+  return `/${folder}/${encodeURIComponent(filename)}`
+}
+
+function worksFromFiles(
+  folder: string,
+  files: string[],
+  idPrefix: string,
+  year = '2025',
+): GalleryItem[] {
+  return files.map((file, index) => ({
+    id: `${idPrefix}-${index + 1}`,
+    title: `Work ${String(index + 1).padStart(2, '0')}`,
+    year,
+    tags: [],
+    thumbUrl: publicAsset(folder, file),
+  }))
+}
+
+const ILLUSTRATION_FILES = [
+  '1.jpg',
+  '2.jpg',
+  '3.jpg',
+  '4.jpg',
+  '5.jpg',
+  '6.jpg',
+  '7.jpg',
+  '7.5.jpg',
+  '8.jpg',
+  '9.jpg',
+]
+
+const GRAPHIC_FILES = [
+  '1.webp',
+  '2.webp',
+  '3.webp',
+  '4.png',
+  '5.png',
+  '6.png',
+]
+
+const MODELS_3D_FILES = [
+  'Screenshot 2026-11-27 at 8.42.27\u202fAM.png',
+  'Screenshot 2026-11-27 at 8.43.23\u202fAM.png',
+  'Screenshot 2026-11-27 at 8.44.05\u202fAM.png',
+  'Screenshot 2026-11-27 at 8.44.32\u202fAM.png',
+  'Screenshot 2026-11-27 at 8.45.02\u202fAM.png',
+  'Screenshot 2026-11-27 at 8.45.44\u202fAM.png',
+  'Screenshot 2026-11-27 at 8.46.20\u202fAM.png',
+  'Screenshot 2026-11-27 at 8.46.50\u202fAM.png',
+  'Screenshot 2026-11-27 at 8.47.31\u202fAM.png',
+  'Screenshot 2026-11-27 at 8.48.06\u202fAM.png',
+  'Screenshot 2026-11-27 at 8.48.14\u202fAM.png',
+  'Screenshot 2026-11-27 at 8.48.57\u202fAM.png',
+  'Screenshot 2026-11-27 at 8.49.36\u202fAM.png',
+  'Screenshot 2026-11-27 at 8.50.00\u202fAM.png',
+  'Screenshot 2026-11-27 at 8.50.31\u202fAM.png',
+  'Screenshot 2026-11-27 at 8.50.44\u202fAM.png',
+  'Screenshot 2026-11-27 at 8.50.53\u202fAM.png',
+]
+
 const placeholderThumb = (seed: number) =>
   `https://picsum.photos/seed/mono-${seed}/400/300?grayscale`
+
+export type ToolApp = {
+  id: string
+  name: string
+}
+
+export const TOOL_APPS: ToolApp[] = [
+  { id: 'canva', name: 'Canva' },
+  { id: 'procreate', name: 'Procreate' },
+  { id: 'ibis-paint', name: 'Ibis Paint' },
+  { id: 'capcut', name: 'CapCut' },
+  { id: 'figma', name: 'Figma' },
+  { id: 'framer', name: 'Framer' },
+  { id: 'sketchup', name: 'SketchUp' },
+]
 
 export const GALLERIES: Record<
   Exclude<import('../types').TabId, 'home'>,
   GalleryItem[]
 > = {
-  illustrations: [
-    {
-      id: 'ill-1',
-      title: 'Character study',
-      year: '2025',
-      tags: ['ink', 'character'],
-      thumbUrl: placeholderThumb(1),
-    },
-    {
-      id: 'ill-2',
-      title: 'Editorial spot',
-      year: '2025',
-      tags: ['editorial'],
-      thumbUrl: placeholderThumb(2),
-    },
-    {
-      id: 'ill-3',
-      title: 'Personal piece',
-      year: '2024',
-      tags: ['experimental'],
-      thumbUrl: placeholderThumb(3),
-    },
-    {
-      id: 'ill-4',
-      title: 'Sketchbook scan',
-      year: '2024',
-      tags: ['sketch'],
-      thumbUrl: placeholderThumb(4),
-    },
-  ],
-  models3d: [
-    {
-      id: '3d-1',
-      title: 'Hard-surface prop',
-      year: '2025',
-      tags: ['Blender', 'baked'],
-      thumbUrl: placeholderThumb(10),
-    },
-    {
-      id: '3d-2',
-      title: 'Environment block',
-      year: '2024',
-      tags: ['low-poly'],
-      thumbUrl: placeholderThumb(11),
-    },
-    {
-      id: '3d-3',
-      title: 'Material study',
-      year: '2024',
-      tags: ['PBR'],
-      thumbUrl: placeholderThumb(12),
-    },
-  ],
-  graphic: [
-    {
-      id: 'gd-1',
-      title: 'Poster series',
-      year: '2025',
-      tags: ['print', 'typography'],
-      thumbUrl: placeholderThumb(20),
-    },
-    {
-      id: 'gd-2',
-      title: 'Brand mockups',
-      year: '2024',
-      tags: ['identity'],
-      thumbUrl: placeholderThumb(21),
-    },
-    {
-      id: 'gd-3',
-      title: 'Zine layout',
-      year: '2024',
-      tags: ['layout'],
-      thumbUrl: placeholderThumb(22),
-    },
-  ],
+  illustrations: worksFromFiles('illustrations', ILLUSTRATION_FILES, 'ill'),
+  models3d: worksFromFiles('3d-models', MODELS_3D_FILES, '3d'),
+  graphic: worksFromFiles('graphic-design', GRAPHIC_FILES, 'gd'),
   ui: [
     {
       id: 'ui-1',
       title: 'Dashboard concept',
       year: '2025',
-      tags: ['React', 'design system'],
+      tags: ['placeholder'],
       thumbUrl: placeholderThumb(30),
     },
     {
       id: 'ui-2',
       title: 'Mobile flow',
       year: '2024',
-      tags: ['prototype'],
+      tags: ['placeholder'],
       thumbUrl: placeholderThumb(31),
     },
     {
       id: 'ui-3',
       title: 'Component library',
       year: '2024',
-      tags: ['a11y'],
+      tags: ['placeholder'],
       thumbUrl: placeholderThumb(32),
     },
   ],

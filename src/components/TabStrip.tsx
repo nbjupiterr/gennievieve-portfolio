@@ -23,9 +23,6 @@ export function TabStrip({ tabs, active, onSelect }: TabStripProps) {
             onClick={() => onSelect(tab.id)}
           >
             <span className="tab-strip__label">{tab.label}</span>
-            {selected ? (
-              <span className="tab-strip__file">{tab.fileName}</span>
-            ) : null}
           </button>
         )
       })}

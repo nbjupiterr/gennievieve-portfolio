@@ -1,0 +1,118 @@
+import { useMemo } from 'react'
+import type { GalleryItem } from '../types'
+
+export const GALLERY_META_H = 30
+export const GALLERY_COL_GAP = 4
+export const GALLERY_ROW_GAP = 8
+const MAX_PER_ROW = 4
+
+export type PackedCardLayout = {
+  item: GalleryItem
+  width: number
+  imageHeight: number
+}
+
+export type PackedRowLayout = {
+  cards: PackedCardLayout[]
+  rowHeight: number
+  colGap: number
+}
+
+export type PackedGalleryLayout = {
+  rows: PackedRowLayout[]
+  rowGap: number
+  imageHeight: number
+}
+
+function chunkRows<T>(items: T[], maxPerRow: number): T[][] {
+  const rows: T[][] = []
+  for (let i = 0; i < items.length; i += maxPerRow) {
+    rows.push(items.slice(i, i + maxPerRow))
+  }
+  return rows
+}
+
+function aspectSum(row: GalleryItem[], aspects: Record<string, number>) {
+  return row.reduce((sum, item) => sum + (aspects[item.thumbUrl] ?? 1), 0)
+}
+
+function maxImageHeightForWidth(
+  row: GalleryItem[],
+  aspects: Record<string, number>,
+  width: number,
+) {
+  const n = row.length
+  const sum = aspectSum(row, aspects)
+  if (sum <= 0) return 1
+  const gaps = Math.max(0, n - 1) * GALLERY_COL_GAP
+  return (width - gaps) / sum
+}
+
+export function computePackedGalleryLayout(
+  items: GalleryItem[],
+  aspects: Record<string, number>,
+  width: number,
+  height: number,
+): PackedGalleryLayout | null {
+  if (width <= 0 || height <= 0 || items.length === 0) return null
+
+  const rows = chunkRows(items, MAX_PER_ROW)
+  const rowCount = rows.length
+
+  const metaBlock = rowCount * GALLERY_META_H
+  const rowGapsTotal = Math.max(0, rowCount - 1) * GALLERY_ROW_GAP
+  const imageBudget = height - metaBlock - rowGapsTotal
+
+  if (imageBudget <= 0) return null
+
+  let imageHeight = Number.POSITIVE_INFINITY
+  for (const row of rows) {
+    imageHeight = Math.min(
+      imageHeight,
+      maxImageHeightForWidth(row, aspects, width),
+    )
+  }
+
+  const totalImageH = imageHeight * rowCount
+  if (totalImageH > imageBudget) {
+    imageHeight = imageBudget / rowCount
+  }
+
+  if (!Number.isFinite(imageHeight) || imageHeight <= 0) return null
+
+  const packedRows: PackedRowLayout[] = rows.map((row) => {
+    const n = row.length
+    const cards: PackedCardLayout[] = row.map((item) => {
+      const aspect = aspects[item.thumbUrl] ?? 1
+      return {
+        item,
+        width: imageHeight * aspect,
+        imageHeight,
+      }
+    })
+
+    return {
+      cards,
+      rowHeight: imageHeight + GALLERY_META_H,
+      colGap: n > 1 ? GALLERY_COL_GAP : 0,
+    }
+  })
+
+  return {
+    rows: packedRows,
+    rowGap: GALLERY_ROW_GAP,
+    imageHeight,
+  }
+}
+
+export function useGalleryPackedLayout(
+  items: GalleryItem[],
+  aspects: Record<string, number>,
+  width: number,
+  height: number,
+) {
+  return useMemo(
+    () => computePackedGalleryLayout(items, aspects, width, height),
+    [items, aspects, width, height],
+  )
+}

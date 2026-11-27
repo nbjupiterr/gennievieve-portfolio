@@ -18,14 +18,17 @@ function App() {
       case 'illustrations':
         return (
           <GalleryPanel
+            key="illustrations"
             title="Illustrations"
             intro="Personal and client work — inks, characters, editorial."
             items={GALLERIES.illustrations}
+            pageSize={5}
           />
         )
       case 'models3d':
         return (
           <GalleryPanel
+            key="models3d"
             title="3D Models"
             intro="Props, materials, and environment blocks."
             items={GALLERIES.models3d}
@@ -34,6 +37,7 @@ function App() {
       case 'graphic':
         return (
           <GalleryPanel
+            key="graphic"
             title="Graphic Design"
             intro="Print, identity, and layout experiments."
             items={GALLERIES.graphic}
@@ -42,6 +46,7 @@ function App() {
       case 'ui':
         return (
           <GalleryPanel
+            key="ui"
             title="UI / Front-end Design"
             intro="Interfaces, flows, and design systems."
             items={GALLERIES.ui}
@@ -52,12 +57,10 @@ function App() {
     }
   }, [activeTab])
 
-  const activeMeta = TABS.find((t) => t.id === activeTab)!
-
   return (
     <div className="desktop">
       <div className="desktop__layout">
-        <Window title="Gennievieve's Portfolio" className="desktop__main" showControls>
+        <Window title="portfolio" className="desktop__main" showControls>
           <div className="tab-shell main-fit">
             <TabStrip tabs={TABS} active={activeTab} onSelect={setActiveTab} />
             <div
@@ -66,16 +69,13 @@ function App() {
               id={`panel-${activeTab}`}
               aria-labelledby={`tab-${activeTab}`}
             >
-              <p className="tab-panel__path" aria-hidden="true">
-                ~/portfolio/{activeMeta.fileName}
-              </p>
               {mainPanel}
             </div>
           </div>
         </Window>
 
         <aside className="desktop__side">
-          <Window title="SITEMAP" width="100%">
+          <Window title="nav" width="100%">
             <nav className="sitemap">
               {TABS.map((tab) => (
                 <button
@@ -93,16 +93,16 @@ function App() {
             </nav>
           </Window>
 
-          <Window title="WIDGETS" width="100%">
-            <div className="widget-block dashed-box">
-              <p className="widget-block__label">NON-EXISTENT WEBRING</p>
+          <Window title="extras" width="100%">
+            <div className="widget-block">
+              <p className="widget-block__label">webring</p>
               <div className="widget-block__webring">
                 <button type="button">[ Prev ]</button>
                 <button type="button">[ Next ]</button>
               </div>
             </div>
             <div className="update-log">
-              <p className="update-log__title">Updates.log</p>
+              <p className="update-log__title">updates</p>
               <ul>
                 {UPDATE_LOG.map((entry) => (
                   <li key={entry.date}>
@@ -116,7 +116,7 @@ function App() {
       </div>
 
       <div className="desktop__dock">
-        <Window title="SOCIAL" className="dock-window">
+        <Window title="social" className="dock-window">
           <ul className="social-dock">
             {PROFILE.links.map((link) => (
               <li key={link.href}>
@@ -133,18 +133,18 @@ function App() {
           </ul>
         </Window>
 
-        <Window title="embed.txt" className="dock-window dock-window--wide">
-          <code className="embed-snippet">
-            {`<a href="YOUR_URL">\n  <img src="BUTTON.gif" border="0">\n</a>`}
-          </code>
+        <Window title="info…" className="dock-window dock-window--wide">
+          <p className="dock-note">
+            Designer · illustrator · front-end. Quezon City — building in
+            monochrome, rounded chrome, and thick borders.
+          </p>
         </Window>
 
-        <Window title="mascot.bmp" className="dock-window">
-          <pre className="ascii-mascot" aria-hidden="true">
-            {`  /\\_/\\
- ( o.o )
-  > ^ <`}
-          </pre>
+        <Window title="status" className="dock-window">
+          <p className="dock-status">
+            <span className="dock-status__dot" aria-hidden="true" />
+            Open for work
+          </p>
         </Window>
       </div>
     </div>
