@@ -132,6 +132,47 @@ export function computePackedGalleryLayout(
   }
 }
 
+function packedVisualHeight(layout: PackedGalleryLayout) {
+  return layout.rows.reduce((sum, row) => sum + row.rowHeight, 0)
+}
+
+function pickPackedLayout(
+  items: GalleryItem[],
+  aspects: Record<string, number>,
+  width: number,
+  height: number,
+  maxPerRow?: number,
+) {
+  if (maxPerRow != null) {
+    return computePackedGalleryLayout(items, aspects, width, height, maxPerRow)
+  }
+
+  const candidates = [5, 4, 3]
+  let best: PackedGalleryLayout | null = null
+  let bestHeight = -1
+
+  for (const candidate of candidates) {
+    const layout = computePackedGalleryLayout(
+      items,
+      aspects,
+      width,
+      height,
+      candidate,
+    )
+    if (!layout) continue
+    const visual = packedVisualHeight(layout)
+    if (visual > bestHeight) {
+      best = layout
+      bestHeight = visual
+    }
+  }
+
+  return (
+    best ??
+    computePackedGalleryLayout(items, aspects, width, height, MAX_PER_ROW)
+  )
+}
+
 export function useGalleryPackedLayout(
   items: GalleryItem[],
   aspects: Record<string, number>,
@@ -140,7 +181,7 @@ export function useGalleryPackedLayout(
   maxPerRow?: number,
 ) {
   return useMemo(
-    () => computePackedGalleryLayout(items, aspects, width, height, maxPerRow),
+    () => pickPackedLayout(items, aspects, width, height, maxPerRow),
     [items, aspects, width, height, maxPerRow],
   )
 }

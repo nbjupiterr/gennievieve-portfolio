@@ -58,6 +58,17 @@ body {
   }
 }
 
+@media (min-width: 1100px) and (min-height: 700px) {
+  html,
+  body,
+  #root {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
+
 img {
   max-width: 100%;
   display: block;
