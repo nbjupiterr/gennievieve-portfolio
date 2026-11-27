@@ -11,24 +11,40 @@ export function useMatchSideRailHeight(columns: HTMLElement | null) {
     const side = columns.querySelector<HTMLElement>('.desktop__side')
     if (!main || !side) return
 
+    let raf = 0
+
     const sync = () => {
       if (!mq.matches) {
+        main.style.removeProperty('minHeight')
         side.style.removeProperty('minHeight')
         return
       }
-      const height = main.offsetHeight
+
+      main.style.removeProperty('minHeight')
+      side.style.removeProperty('minHeight')
+
+      const height = Math.max(main.offsetHeight, side.offsetHeight)
       if (height > 0) {
-        side.style.minHeight = `${height}px`
+        const px = `${height}px`
+        main.style.minHeight = px
+        side.style.minHeight = px
       }
     }
 
-    sync()
-    const t = window.setTimeout(sync, 0)
+    const schedule = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        raf = requestAnimationFrame(sync)
+      })
+    }
 
-    const ro = new ResizeObserver(sync)
+    schedule()
+
+    const ro = new ResizeObserver(schedule)
     ro.observe(main)
+    ro.observe(side)
 
-    const onResize = () => sync()
+    const onResize = () => schedule()
     mq.addEventListener('change', onResize)
     window.addEventListener('resize', onResize)
     window.addEventListener('load', onResize)
@@ -38,11 +54,12 @@ export function useMatchSideRailHeight(columns: HTMLElement | null) {
     })
 
     return () => {
-      window.clearTimeout(t)
+      cancelAnimationFrame(raf)
       ro.disconnect()
       mq.removeEventListener('change', onResize)
       window.removeEventListener('resize', onResize)
       window.removeEventListener('load', onResize)
+      main.style.removeProperty('minHeight')
       side.style.removeProperty('minHeight')
     }
   }, [columns])

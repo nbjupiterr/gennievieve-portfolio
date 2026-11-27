@@ -34,6 +34,74 @@
 @media (min-width: 900px) {
   .desktop__columns {
     grid-template-columns: minmax(0, 1fr) 260px;
+    align-items: stretch;
+  }
+
+  .desktop__columns > .desktop__main,
+  .desktop__columns > .desktop__side {
+    align-self: stretch;
+    min-width: 0;
+  }
+
+  .os-window.desktop__main {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .os-window.desktop__main .os-window__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tab-shell.main-fit {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tab-panel--profile {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .tab-panel__content--profile {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .desktop__side-extras .os-window__body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .desktop__side-extras .now-playing {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .desktop__side-extras .now-playing__playlist {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 }
 
@@ -236,23 +304,7 @@
   }
 
   .os-window.desktop__main {
-    height: auto;
     max-height: calc(100dvh - 11rem);
-  }
-
-  .os-window.desktop__main .os-window__body {
-    flex: 0 1 auto;
-    overflow: visible;
-  }
-
-  .tab-shell,
-  .main-fit {
-    flex: 0 1 auto;
-  }
-
-  .tab-panel {
-    flex: 0 1 auto;
-    overflow: visible;
   }
 }
 
@@ -555,18 +607,6 @@
 @media (min-width: 900px) and (min-height: 821px) {
   .desktop {
     min-height: auto;
-  }
-
-  .tab-shell,
-  .main-fit,
-  .tab-panel {
-    flex: 0 1 auto;
-    min-height: auto;
-  }
-
-  .os-window.desktop__main .os-window__body {
-    flex: 0 1 auto;
-    overflow: visible;
   }
 }
 
