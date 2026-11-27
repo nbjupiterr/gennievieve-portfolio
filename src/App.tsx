@@ -118,7 +118,7 @@ function App() {
             <NowPlaying />
           </Window>
 
-          <Window title="extras" className="desktop__side-extras" width="100%">
+          <Window title="time" className="desktop__side-extras" width="100%">
             <div className="widget-block widget-block--clock">
               <p className="extras-clock">
                 <MetaClock
