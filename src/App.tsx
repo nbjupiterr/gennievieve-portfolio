@@ -6,7 +6,6 @@ import {
   PROFILE,
   RESUME_PDF,
   TABS,
-  UPDATE_LOG,
 } from './data/site'
 import { MetaClock } from './components/MetaClock'
 import { NowPlaying } from './components/NowPlaying'
@@ -127,23 +126,6 @@ function App() {
                   label={PROFILE.timeZoneLabel}
                 />
               </p>
-            </div>
-            <div className="widget-block">
-              <p className="widget-block__label">webring</p>
-              <div className="widget-block__webring">
-                <button type="button">[ Prev ]</button>
-                <button type="button">[ Next ]</button>
-              </div>
-            </div>
-            <div className="update-log">
-              <p className="update-log__title">updates</p>
-              <ul>
-                {UPDATE_LOG.map((entry) => (
-                  <li key={entry.date}>
-                    <span>{entry.date}:</span> {entry.text}
-                  </li>
-                ))}
-              </ul>
             </div>
           </Window>
         </aside>

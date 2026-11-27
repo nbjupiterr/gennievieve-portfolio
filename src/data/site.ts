@@ -53,23 +53,46 @@ export const PROFILE: Profile = {
 /** Served from /public — Begonia_Gennievieve_Resume.pdf */
 export const RESUME_PDF = '/resume.pdf'
 
+export type PlaylistItem = {
+  id: string
+  title: string
+  artist: string
+  duration: string
+}
+
 export type NowPlayingTrack = {
+  id: string
   title: string
   artist: string
   album?: string
   coverUrl: string
   href?: string
-  /** Mood line under the faux progress bar — edit anytime. */
-  note: string
+  elapsed: string
+  remaining: string
+  /** Scrub position 0–100 for the decorative player. */
+  progress: number
+  playlistTitle: string
+  playlist: PlaylistItem[]
 }
 
 export const NOW_PLAYING: NowPlayingTrack = {
+  id: 'touch',
   title: 'Touch',
   artist: 'Ado',
   album: '残夢',
   coverUrl: '/cover.jpeg',
   href: 'https://open.spotify.com/',
-  note: 'focus playlist · commissions open',
+  elapsed: '1:53',
+  remaining: '-1:20',
+  progress: 58,
+  playlistTitle: 'focus',
+  playlist: [
+    { id: 'touch', title: 'Touch', artist: 'Ado', duration: '3:13' },
+    { id: 'gira', title: 'Gira Gira', artist: 'Ado', duration: '4:13' },
+    { id: 'new-gen', title: 'New Genesis', artist: 'Ado', duration: '3:24' },
+    { id: 'unravel', title: 'unravel', artist: 'TK from Ling tosite sigure', duration: '4:00' },
+    { id: 'flyday', title: 'Flyday Chinatown', artist: 'Yasuha', duration: '3:09' },
+  ],
 }
 
 function publicAsset(folder: string, filename: string) {
@@ -165,9 +188,3 @@ export const GALLERIES: Record<
   graphic: worksFromFiles('graphic-design', GRAPHIC_FILES, 'gd'),
   ui: worksFromFiles('ui:front-end', UI_FRONT_END_FILES, 'ui'),
 }
-
-export const UPDATE_LOG = [
-  { date: '27/11/26', text: 'Profile + résumé synced to Begonia_Gennievieve_Resume.pdf.' },
-  { date: '26/11/26', text: 'Site shell + tab panels initialized.' },
-  { date: '01/01/26', text: 'Grid desktop background tuned.' },
-]
