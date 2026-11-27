@@ -4,6 +4,7 @@ import { useMatchSideRailHeight } from './hooks/useMatchSideRailHeight'
 import {
   GALLERIES,
   PROFILE,
+  RESUME_DISPLAY_NAME,
   RESUME_PDF,
   TABS,
 } from './data/site'
@@ -165,6 +166,7 @@ function App() {
           <a
             className="dock-status"
             href={RESUME_PDF}
+            title={RESUME_DISPLAY_NAME}
             target="_blank"
             rel="noreferrer"
           >

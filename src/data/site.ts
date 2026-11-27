@@ -54,8 +54,10 @@ export const PROFILE: Profile = {
   ],
 }
 
-/** Served from /public — Begonia_Gennievieve_Resume.pdf */
+/** Served from /public — resume.pdf */
 export const RESUME_PDF = '/resume.pdf'
+
+export const RESUME_DISPLAY_NAME = 'BEGONIA, GENNIEVIEVE C. – RESUME'
 
 export type NowPlaying = {
   playlistTitle: string
