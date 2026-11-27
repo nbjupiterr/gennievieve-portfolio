@@ -74,7 +74,9 @@ function App() {
               id={`panel-${activeTab}`}
               aria-labelledby={`tab-${activeTab}`}
             >
-              {mainPanel}
+              <div key={activeTab} className="tab-panel__content">
+                {mainPanel}
+              </div>
             </div>
           </div>
         </Window>
