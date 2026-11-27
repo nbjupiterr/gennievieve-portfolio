@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useDragOffset } from './hooks/useDragOffset'
 import { GALLERIES, PROFILE, TABS, UPDATE_LOG } from './data/site'
 import { SocialIcon } from './components/SocialIcon'
 import { TabStrip } from './components/TabStrip'
@@ -24,6 +25,16 @@ function App() {
     setTabOpen(false)
     setActiveTab('home')
   }
+
+  const {
+    offset: popupOffset,
+    reset: resetPopupOffset,
+    onTitleBarPointerDown,
+  } = useDragOffset()
+
+  useEffect(() => {
+    if (popupTab) resetPopupOffset()
+  }, [popupTab, resetPopupOffset])
 
   const popupPanel = useMemo(() => {
     if (!popupTab) return null
@@ -109,7 +120,7 @@ function App() {
             </nav>
           </Window>
 
-          <Window title="extras" width="100%">
+          <Window title="extras" className="desktop__side-extras" width="100%">
             <div className="widget-block">
               <p className="widget-block__label">webring</p>
               <div className="widget-block__webring">
@@ -172,13 +183,21 @@ function App() {
             aria-label="Close section window"
             onClick={closePopup}
           />
-          <Window
-            key={popupTab}
-            title={activeMeta.fileName}
-            className="tab-popup"
-            showControls
-            onClose={closePopup}
+          <div
+            className="tab-popup-shell"
+            style={{
+              transform: `translate(${popupOffset.x}px, ${popupOffset.y}px)`,
+            }}
           >
+            <Window
+              key={popupTab}
+              title={activeMeta.fileName}
+              className="tab-popup"
+              showControls
+              draggableTitleBar
+              onTitleBarPointerDown={onTitleBarPointerDown}
+              onClose={closePopup}
+            >
             <div
               className="tab-panel tab-panel--popup"
               role="tabpanel"
@@ -189,7 +208,8 @@ function App() {
                 {popupPanel}
               </div>
             </div>
-          </Window>
+            </Window>
+          </div>
         </div>
       ) : null}
     </div>

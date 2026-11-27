@@ -54,8 +54,22 @@
 
 @media (min-width: 900px) and (min-height: 520px) {
   .desktop__side {
+    align-self: stretch;
     min-height: 0;
+    height: 100%;
     overflow: visible;
+  }
+
+  .desktop__side-extras {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .desktop__side-extras .os-window__body {
+    flex: 1 1 auto;
+    min-height: 0;
   }
 }
 
@@ -194,7 +208,7 @@
   .desktop__layout {
     flex: 0 1 auto;
     min-height: 0;
-    align-items: start;
+    align-items: stretch;
   }
 
   .os-window.desktop__main {
@@ -330,15 +344,31 @@
   animation: tab-panel-enter 0.18s ease-out;
 }
 
-.tab-popup {
+.tab-popup-shell {
   position: relative;
   z-index: 2;
   width: min(94vw, 1080px);
   max-height: min(88vh, 860px);
-  display: flex;
-  flex-direction: column;
   pointer-events: auto;
   animation: tab-popup-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tab-popup {
+  position: relative;
+  width: 100%;
+  max-height: min(88vh, 860px);
+  display: flex;
+  flex-direction: column;
+}
+
+.os-window__titlebar--draggable {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.os-window__titlebar--draggable:active {
+  cursor: grabbing;
 }
 
 @keyframes tab-popup-enter {
@@ -462,7 +492,7 @@
     animation: none;
   }
 
-  .tab-popup,
+  .tab-popup-shell,
   .tab-popup-layer__scrim {
     animation: none;
   }

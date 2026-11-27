@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { PointerEventHandler, ReactNode } from 'react'
 
 type WindowProps = {
   title: string
@@ -7,6 +7,8 @@ type WindowProps = {
   showControls?: boolean
   width?: string
   onClose?: () => void
+  draggableTitleBar?: boolean
+  onTitleBarPointerDown?: PointerEventHandler<HTMLElement>
 }
 
 export function Window({
@@ -16,13 +18,20 @@ export function Window({
   showControls = true,
   width,
   onClose,
+  draggableTitleBar = false,
+  onTitleBarPointerDown,
 }: WindowProps) {
   return (
     <section
       className={`os-window ${className}`.trim()}
       style={width ? { width } : undefined}
     >
-      <header className="os-window__titlebar">
+      <header
+        className={`os-window__titlebar${
+          draggableTitleBar ? ' os-window__titlebar--draggable' : ''
+        }`.trim()}
+        onPointerDown={onTitleBarPointerDown}
+      >
         <span className="os-window__title">{title}</span>
         {showControls ? (
           <div className="os-window__controls">
