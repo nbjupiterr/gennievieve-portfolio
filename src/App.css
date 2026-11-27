@@ -905,6 +905,19 @@
   object-fit: contain;
 }
 
+.home-tools__icon .tool-icon__svg {
+  color: var(--ink);
+}
+
+.home-tools__icon .tool-icon__svg path {
+  fill: currentColor;
+}
+
+.home-tools__icon .tool-icon__img {
+  filter: grayscale(1);
+  opacity: 0.92;
+}
+
 .tool-icon__img--rounded {
   border-radius: 22%;
 }

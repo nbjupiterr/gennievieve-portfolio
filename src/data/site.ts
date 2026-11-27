@@ -145,14 +145,14 @@ export type ToolApp = {
 }
 
 export const TOOL_APPS: ToolApp[] = [
-  { id: 'canva', name: 'Canva' },
   { id: 'procreate', name: 'Procreate' },
   { id: 'ibis-paint', name: 'Ibis Paint' },
-  { id: 'capcut', name: 'CapCut' },
+  { id: 'clip-studio-paint', name: 'Clip Studio Paint' },
+  { id: 'sketchup', name: 'SketchUp' },
+  { id: 'canva', name: 'Canva' },
   { id: 'figma', name: 'Figma' },
   { id: 'framer', name: 'Framer' },
-  { id: 'sketchup', name: 'SketchUp' },
-  { id: 'clip-studio-paint', name: 'Clip Studio Paint' },
+  { id: 'capcut', name: 'CapCut' },
 ]
 
 export const GALLERIES: Record<
