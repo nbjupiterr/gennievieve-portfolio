@@ -97,7 +97,7 @@ function App() {
             <div className="widget-block dashed-box">
               <p className="widget-block__label">NON-EXISTENT WEBRING</p>
               <div className="widget-block__webring">
-                <button type="button">[ Previous ]</button>
+                <button type="button">[ Prev ]</button>
                 <button type="button">[ Next ]</button>
               </div>
             </div>
