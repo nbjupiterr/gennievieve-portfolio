@@ -32,6 +32,7 @@ function App() {
             title="3D Models"
             intro="Props, materials, and environment blocks."
             items={GALLERIES.models3d}
+            balancedPages={3}
           />
         )
       case 'graphic':

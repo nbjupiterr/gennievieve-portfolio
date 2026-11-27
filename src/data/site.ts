@@ -83,6 +83,15 @@ const GRAPHIC_FILES = [
   '6.png',
 ]
 
+const UI_FRONT_END_FILES = [
+  'aquivus.jpg',
+  'archie.png',
+  'comm-tracker-user.png',
+  'comm-tracker.png',
+  'gate-mcp-hero.png',
+  'jupiter-portfolio.png',
+]
+
 const MODELS_3D_FILES = [
   'Screenshot 2026-11-27 at 8.42.27\u202fAM.png',
   'Screenshot 2026-11-27 at 8.43.23\u202fAM.png',
@@ -102,9 +111,6 @@ const MODELS_3D_FILES = [
   'Screenshot 2026-11-27 at 8.50.44\u202fAM.png',
   'Screenshot 2026-11-27 at 8.50.53\u202fAM.png',
 ]
-
-const placeholderThumb = (seed: number) =>
-  `https://picsum.photos/seed/mono-${seed}/400/300?grayscale`
 
 export type ToolApp = {
   id: string
@@ -128,29 +134,7 @@ export const GALLERIES: Record<
   illustrations: worksFromFiles('illustrations', ILLUSTRATION_FILES, 'ill'),
   models3d: worksFromFiles('3d-models', MODELS_3D_FILES, '3d'),
   graphic: worksFromFiles('graphic-design', GRAPHIC_FILES, 'gd'),
-  ui: [
-    {
-      id: 'ui-1',
-      title: 'Dashboard concept',
-      year: '2025',
-      tags: ['placeholder'],
-      thumbUrl: placeholderThumb(30),
-    },
-    {
-      id: 'ui-2',
-      title: 'Mobile flow',
-      year: '2024',
-      tags: ['placeholder'],
-      thumbUrl: placeholderThumb(31),
-    },
-    {
-      id: 'ui-3',
-      title: 'Component library',
-      year: '2024',
-      tags: ['placeholder'],
-      thumbUrl: placeholderThumb(32),
-    },
-  ],
+  ui: worksFromFiles('ui:front-end', UI_FRONT_END_FILES, 'ui'),
 }
 
 export const UPDATE_LOG = [
