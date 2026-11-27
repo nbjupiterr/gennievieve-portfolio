@@ -114,11 +114,7 @@ function App() {
         </Window>
 
         <aside className="desktop__side">
-          <Window title="now playing" width="100%">
-            <NowPlaying />
-          </Window>
-
-          <Window title="time" className="desktop__side-extras" width="100%">
+          <Window title="time" width="100%">
             <div className="widget-block widget-block--clock">
               <p className="extras-clock">
                 <MetaClock
@@ -127,6 +123,14 @@ function App() {
                 />
               </p>
             </div>
+          </Window>
+
+          <Window
+            title="now playing"
+            className="desktop__side-extras"
+            width="100%"
+          >
+            <NowPlaying />
           </Window>
         </aside>
         </div>
