@@ -47,14 +47,6 @@ export function HomePanel() {
                   <td>{PROFILE.location}</td>
                 </tr>
                 <tr>
-                  <th scope="row">univ</th>
-                  <td>{PROFILE.university}</td>
-                </tr>
-                <tr>
-                  <th scope="row">year</th>
-                  <td>{PROFILE.year}</td>
-                </tr>
-                <tr>
                   <th scope="row">mail</th>
                   <td>
                     <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
@@ -67,8 +59,12 @@ export function HomePanel() {
                   </td>
                 </tr>
                 <tr>
-                  <th scope="row">status</th>
-                  <td>{PROFILE.status}</td>
+                  <th scope="row">univ</th>
+                  <td>{PROFILE.university}</td>
+                </tr>
+                <tr>
+                  <th scope="row">year</th>
+                  <td>{PROFILE.year}</td>
                 </tr>
               </tbody>
             </table>

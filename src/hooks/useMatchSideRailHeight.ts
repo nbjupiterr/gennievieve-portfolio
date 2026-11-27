@@ -15,17 +15,20 @@ export function useMatchSideRailHeight(columns: HTMLElement | null) {
 
     const sync = () => {
       if (!mq.matches) {
+        columns.style.removeProperty('minHeight')
         main.style.removeProperty('minHeight')
         side.style.removeProperty('minHeight')
         return
       }
 
+      columns.style.removeProperty('minHeight')
       main.style.removeProperty('minHeight')
       side.style.removeProperty('minHeight')
 
       const height = Math.max(main.offsetHeight, side.offsetHeight)
       if (height > 0) {
         const px = `${height}px`
+        columns.style.minHeight = px
         main.style.minHeight = px
         side.style.minHeight = px
       }
@@ -43,6 +46,9 @@ export function useMatchSideRailHeight(columns: HTMLElement | null) {
     const ro = new ResizeObserver(schedule)
     ro.observe(main)
     ro.observe(side)
+    columns.querySelectorAll('.now-playing__spotify').forEach((node) => {
+      ro.observe(node)
+    })
 
     const onResize = () => schedule()
     mq.addEventListener('change', onResize)
@@ -59,6 +65,7 @@ export function useMatchSideRailHeight(columns: HTMLElement | null) {
       mq.removeEventListener('change', onResize)
       window.removeEventListener('resize', onResize)
       window.removeEventListener('load', onResize)
+      columns.style.removeProperty('minHeight')
       main.style.removeProperty('minHeight')
       side.style.removeProperty('minHeight')
     }

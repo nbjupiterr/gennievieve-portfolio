@@ -19,7 +19,6 @@ export const PROFILE: Profile = {
   email: 'begonia.gennievieve.cerafica@gmail.com',
   phone: '+63 945 430 7453',
   phoneTel: '+639454307453',
-  status: 'Open · freelance illustration, UI, and front-end',
   timeZoneIana: 'Asia/Manila',
   timeZoneLabel: 'GMT+8',
   bio: `Digital artist, UI designer, and front-end developer with 100+ illustration commissions and internship experience in 3D modeling (SketchUp) and graphic design at Hytec Power Inc. I ship responsive sites with HTML, CSS, TypeScript, and Next.js, and design flows in Figma.`,
@@ -58,46 +57,18 @@ export const PROFILE: Profile = {
 /** Served from /public — Begonia_Gennievieve_Resume.pdf */
 export const RESUME_PDF = '/resume.pdf'
 
-export type PlaylistItem = {
-  id: string
-  title: string
-  artist: string
-  duration: string
-}
-
-export type NowPlayingTrack = {
-  id: string
-  title: string
-  artist: string
-  album?: string
-  coverUrl: string
-  href?: string
-  elapsed: string
-  remaining: string
-  /** Scrub position 0–100 for the decorative player. */
-  progress: number
+export type NowPlaying = {
   playlistTitle: string
-  playlist: PlaylistItem[]
+  /** From Spotify: Share → Embed → copy the iframe `src`. */
+  spotifyEmbedSrc: string
+  href?: string
 }
 
-export const NOW_PLAYING: NowPlayingTrack = {
-  id: 'touch',
-  title: 'Touch',
-  artist: 'Ado',
-  album: '残夢',
-  coverUrl: '/cover.jpeg',
-  href: 'https://open.spotify.com/',
-  elapsed: '1:53',
-  remaining: '-1:20',
-  progress: 58,
+export const NOW_PLAYING: NowPlaying = {
   playlistTitle: 'focus',
-  playlist: [
-    { id: 'touch', title: 'Touch', artist: 'Ado', duration: '3:13' },
-    { id: 'gira', title: 'Gira Gira', artist: 'Ado', duration: '4:13' },
-    { id: 'new-gen', title: 'New Genesis', artist: 'Ado', duration: '3:24' },
-    { id: 'unravel', title: 'unravel', artist: 'TK from Ling tosite sigure', duration: '4:00' },
-    { id: 'flyday', title: 'Flyday Chinatown', artist: 'Yasuha', duration: '3:09' },
-  ],
+  spotifyEmbedSrc:
+    'https://open.spotify.com/embed/album/3YQA0MVV7U5puzsxGSOhlU?utm_source=generator&theme=0',
+  href: 'https://open.spotify.com/album/3YQA0MVV7U5puzsxGSOhlU',
 }
 
 function publicAsset(folder: string, filename: string) {

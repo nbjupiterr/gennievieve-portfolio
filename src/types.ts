@@ -33,7 +33,6 @@ export type Profile = {
   email: string
   phone: string
   phoneTel: string
-  status: string
   timeZoneIana: string
   timeZoneLabel: string
   bio: string
