@@ -53,7 +53,7 @@ function App() {
           <GalleryPanel
             key="illustrations"
             title="Illustrations"
-            intro="Personal and client work — inks, characters, editorial."
+            intro="Personal and commissioned works."
             items={GALLERIES.illustrations}
           />
         )
@@ -62,7 +62,7 @@ function App() {
           <GalleryPanel
             key="models3d"
             title="3D Models"
-            intro="Props, materials, and environment blocks."
+            intro="Equipments and materials."
             items={GALLERIES.models3d}
           />
         )
@@ -71,7 +71,7 @@ function App() {
           <GalleryPanel
             key="graphic"
             title="Graphic Design"
-            intro="Print, identity, and layout experiments."
+            intro="Public materials, social media posts, book covers."
             items={GALLERIES.graphic}
             maxPerRow={3}
           />
