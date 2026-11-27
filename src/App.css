@@ -84,6 +84,44 @@
     flex-direction: column;
   }
 
+  .home-panel__top {
+    flex: 1 1 auto;
+    min-height: 0;
+    align-items: stretch;
+  }
+
+  .home-panel__banner-wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .home-panel__banner {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: clamp(150px, 20vh, 200px);
+    max-height: min(300px, 36vh);
+    height: auto;
+  }
+
+  .home-panel__identity {
+    justify-content: flex-end;
+    height: 100%;
+    padding-bottom: 28px;
+    box-sizing: border-box;
+  }
+
+  .home-panel__headline {
+    font-size: clamp(2.1rem, 3.4vw, 3.35rem);
+  }
+
+  .profile-avatar {
+    width: clamp(96px, 11vw, 124px);
+    height: clamp(96px, 11vw, 124px);
+  }
+
   .home-panel__grid {
     flex: 1 1 auto;
     min-height: 0;
@@ -628,6 +666,12 @@
   }
 }
 
+@media (min-width: 900px) {
+  .home-panel__top {
+    align-items: stretch;
+  }
+}
+
 .home-panel__banner-wrap {
   position: relative;
   margin: 0;
@@ -793,9 +837,10 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 8px;
+  gap: 6px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  flex: 1 1 auto;
+  flex: 1 1 0;
+  min-height: 0;
   height: 100%;
   align-content: stretch;
 }
@@ -806,8 +851,16 @@
   }
 }
 
+@media (min-width: 900px) {
+  .home-tools__grid {
+    gap: clamp(3px, 0.45vh, 5px);
+  }
+}
+
 .home-tools__item {
-  display: flex;
+  container-type: size;
+  display: grid;
+  place-items: center;
   min-width: 0;
   min-height: 0;
 }
@@ -815,23 +868,28 @@
 .home-tools__icon {
   display: grid;
   place-items: center;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
+  width: 100cqmin;
+  max-width: 100%;
+  max-height: 100%;
   aspect-ratio: 1;
   border: none;
   border-radius: var(--radius-md);
   background: var(--paper);
   color: var(--ink);
   box-shadow: var(--shadow-soft);
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
 }
 
-.home-tools__icon:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lift);
+.home-tools__icon:hover,
+.home-tools__icon:focus-visible {
+  transform: none;
+  box-shadow: var(--shadow-soft);
+}
+
+@supports not (width: 1cqmin) {
+  .home-tools__icon {
+    width: 100%;
+    height: auto;
+  }
 }
 
 .tool-icon__svg {
