@@ -28,8 +28,9 @@ export function MetaClock({ timeZone, label }: MetaClockProps) {
   const display = formatTime(now, timeZone)
 
   return (
-    <time className="meta-clock" dateTime={now.toISOString()}>
-      {display} · {label}
+    <time className="meta-clock meta-clock--stacked" dateTime={now.toISOString()}>
+      <span className="meta-clock__time">{display}</span>
+      <span className="meta-clock__zone">{label}</span>
     </time>
   )
 }

@@ -1,6 +1,5 @@
 import { PROFILE } from '../../data/site'
 import { HomeTools } from '../HomeTools'
-import { MetaClock } from '../MetaClock'
 import { ProfileAvatar } from '../ProfileAvatar'
 
 export function HomePanel() {
@@ -46,15 +45,6 @@ export function HomePanel() {
                 <tr>
                   <th scope="row">loc</th>
                   <td>{PROFILE.location}</td>
-                </tr>
-                <tr>
-                  <th scope="row">time</th>
-                  <td>
-                    <MetaClock
-                      timeZone={PROFILE.timeZoneIana}
-                      label={PROFILE.timeZoneLabel}
-                    />
-                  </td>
                 </tr>
               </tbody>
             </table>

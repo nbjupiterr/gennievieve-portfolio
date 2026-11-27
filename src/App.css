@@ -817,6 +817,28 @@
   font-variant-numeric: tabular-nums;
 }
 
+.meta-clock--stacked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.meta-clock__time {
+  font-size: clamp(22px, 4.5vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.meta-clock__zone {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.55;
+  line-height: 1.2;
+}
+
 .home-panel__bio {
   margin: 0 0 12px;
   white-space: pre-wrap;
@@ -1334,6 +1356,16 @@
 
 .widget-block {
   margin-bottom: 12px;
+}
+
+.widget-block--clock {
+  margin-bottom: 14px;
+}
+
+.extras-clock {
+  margin: 0;
+  padding: 0;
+  text-align: center;
 }
 
 .widget-block__label {

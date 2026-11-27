@@ -8,6 +8,7 @@ import {
   TABS,
   UPDATE_LOG,
 } from './data/site'
+import { MetaClock } from './components/MetaClock'
 import { SocialIcon } from './components/SocialIcon'
 import { TabStrip } from './components/TabStrip'
 import { Window } from './components/Window'
@@ -132,6 +133,15 @@ function App() {
           </Window>
 
           <Window title="extras" className="desktop__side-extras" width="100%">
+            <div className="widget-block widget-block--clock">
+              <p className="widget-block__label">time</p>
+              <p className="extras-clock">
+                <MetaClock
+                  timeZone={PROFILE.timeZoneIana}
+                  label={PROFILE.timeZoneLabel}
+                />
+              </p>
+            </div>
             <div className="widget-block">
               <p className="widget-block__label">webring</p>
               <div className="widget-block__webring">
@@ -179,10 +189,7 @@ function App() {
           </p>
         </Window>
 
-        <Window
-          title="Begonia_Gennievieve_Resume.pdf"
-          className="dock-window"
-        >
+        <Window title="resume" className="dock-window">
           <a
             className="dock-status"
             href={RESUME_PDF}
