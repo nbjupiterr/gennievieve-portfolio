@@ -25,8 +25,26 @@ export type PackedGalleryLayout = {
 }
 
 function chunkRows<T>(items: T[], maxPerRow: number): T[][] {
+  const n = items.length
+  if (n <= maxPerRow) return [items]
+
+  // Avoid a single orphan on the last row (5 → 3+2, not 4+1).
+  if (n % maxPerRow === 1) {
+    const rowCount = Math.ceil(n / maxPerRow)
+    const rows: T[][] = []
+    const base = Math.floor(n / rowCount)
+    const extra = n % rowCount
+    let i = 0
+    for (let r = 0; r < rowCount; r++) {
+      const size = base + (r < extra ? 1 : 0)
+      rows.push(items.slice(i, i + size))
+      i += size
+    }
+    return rows
+  }
+
   const rows: T[][] = []
-  for (let i = 0; i < items.length; i += maxPerRow) {
+  for (let i = 0; i < n; i += maxPerRow) {
     rows.push(items.slice(i, i + maxPerRow))
   }
   return rows
@@ -73,10 +91,8 @@ export function computePackedGalleryLayout(
     )
   }
 
-  const totalImageH = imageHeight * rowCount
-  if (totalImageH > imageBudget) {
-    imageHeight = imageBudget / rowCount
-  }
+  const verticalCap = imageBudget / rowCount
+  imageHeight = Math.min(imageHeight, verticalCap)
 
   if (!Number.isFinite(imageHeight) || imageHeight <= 0) return null
 

@@ -33,6 +33,7 @@ function App() {
             intro="Props, materials, and environment blocks."
             items={GALLERIES.models3d}
             pageSize={5}
+            maxPages={3}
           />
         )
       case 'graphic':

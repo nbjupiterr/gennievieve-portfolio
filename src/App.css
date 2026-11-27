@@ -675,7 +675,7 @@
 }
 
 .gallery-grid--packed {
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
 }
 
@@ -690,7 +690,7 @@
 
 .gallery-row--packed {
   width: 100%;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .gallery-row--fallback {

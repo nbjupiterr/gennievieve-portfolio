@@ -21,6 +21,7 @@ export function usePagination<T>(
   items: T[],
   pageSize: number,
   balancedPageCount?: number,
+  maxPages?: number,
 ) {
   const [page, setPage] = useState(0)
 
@@ -28,12 +29,16 @@ export function usePagination<T>(
     if (balancedPageCount != null) {
       return Math.max(1, Math.min(balancedPageCount, items.length || 1))
     }
-    return Math.max(1, Math.ceil(items.length / pageSize))
-  }, [items.length, pageSize, balancedPageCount])
+    const bySize = Math.max(1, Math.ceil(items.length / pageSize))
+    if (maxPages != null) {
+      return Math.max(1, Math.min(maxPages, bySize))
+    }
+    return bySize
+  }, [items.length, pageSize, balancedPageCount, maxPages])
 
   useEffect(() => {
     setPage(0)
-  }, [items, pageSize, balancedPageCount])
+  }, [items, pageSize, balancedPageCount, maxPages])
 
   useEffect(() => {
     if (page > pageCount - 1) {
@@ -45,8 +50,16 @@ export function usePagination<T>(
     if (balancedPageCount != null) {
       return balancedSlice(items, page, pageCount)
     }
-    return items.slice(page * pageSize, page * pageSize + pageSize)
-  }, [items, page, pageSize, pageCount, balancedPageCount])
+    const start = page * pageSize
+    const isCappedLast =
+      maxPages != null &&
+      page === pageCount - 1 &&
+      items.length > pageCount * pageSize
+    if (isCappedLast) {
+      return items.slice(start)
+    }
+    return items.slice(start, start + pageSize)
+  }, [items, page, pageSize, pageCount, balancedPageCount, maxPages])
 
   return { page, setPage, pageCount, slice }
 }

@@ -14,6 +14,8 @@ type GalleryPanelProps = {
   pageSize?: number
   /** Split items evenly across N pages (e.g. 17 → 6, 6, 5 when set to 3). */
   balancedPages?: number
+  /** Cap page count; last page may include more than pageSize items. */
+  maxPages?: number
 }
 
 export function GalleryPanel({
@@ -22,11 +24,13 @@ export function GalleryPanel({
   items,
   pageSize = DEFAULT_PAGE_SIZE,
   balancedPages,
+  maxPages,
 }: GalleryPanelProps) {
   const { page, setPage, pageCount, slice } = usePagination(
     items,
     pageSize,
     balancedPages,
+    maxPages,
   )
   const [activeItem, setActiveItem] = useState<GalleryItem | null>(null)
   const gridRef = useRef<HTMLDivElement>(null)
