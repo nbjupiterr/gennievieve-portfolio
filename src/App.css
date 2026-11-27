@@ -27,7 +27,13 @@
   .desktop__layout {
     flex: 1;
     min-height: 0;
-    overflow: hidden;
+    overflow: visible;
+    padding: 4px 6px var(--shadow-bleed);
+    box-sizing: border-box;
+  }
+
+  .desktop__layout > * {
+    min-height: 0;
   }
 }
 
@@ -47,7 +53,7 @@
 @media (min-width: 900px) and (min-height: 520px) {
   .desktop__side {
     min-height: 0;
-    overflow: auto;
+    overflow: visible;
   }
 }
 
@@ -59,6 +65,8 @@
   max-width: 1180px;
   margin: 0 auto;
   grid-template-columns: minmax(0, 1fr);
+  padding: 4px 6px var(--shadow-bleed);
+  box-sizing: border-box;
 }
 
 @media (min-width: 640px) {

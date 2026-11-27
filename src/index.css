@@ -20,6 +20,7 @@
   --shadow-chip: 0 2px 12px rgba(0, 0, 0, 0.08);
   --shadow-lift: 0 12px 28px rgba(0, 0, 0, 0.18);
   --shadow-bar: 0 4px 14px rgba(0, 0, 0, 0.12);
+  --shadow-bleed: 22px;
 }
 
 *,
