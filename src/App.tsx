@@ -126,7 +126,7 @@ function App() {
           </Window>
 
           <Window
-            title="now playing"
+            title="focus"
             className="desktop__side-extras"
             width="100%"
           >
