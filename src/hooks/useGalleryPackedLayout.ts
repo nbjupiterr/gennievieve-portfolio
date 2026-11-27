@@ -83,17 +83,13 @@ export function computePackedGalleryLayout(
   width: number,
   height: number,
   maxPerRow = MAX_PER_ROW,
+  scrollable = false,
 ): PackedGalleryLayout | null {
-  if (width <= 0 || height <= 0 || items.length === 0) return null
+  if (width <= 0 || items.length === 0) return null
+  if (!scrollable && height <= 0) return null
 
   const rows = chunkRows(items, maxPerRow)
   const rowCount = rows.length
-
-  const metaBlock = rowCount * GALLERY_META_H
-  const rowGapsTotal = Math.max(0, rowCount - 1) * GALLERY_ROW_GAP
-  const imageBudget = height - metaBlock - rowGapsTotal
-
-  if (imageBudget <= 0) return null
 
   const idealHeights = rows.map((row) =>
     maxImageHeightForWidth(row, aspects, width),
@@ -101,9 +97,22 @@ export function computePackedGalleryLayout(
   const idealTotal = idealHeights.reduce((sum, h) => sum + h, 0)
   if (!Number.isFinite(idealTotal) || idealTotal <= 0) return null
 
-  const scale =
-    idealTotal > imageBudget ? imageBudget / idealTotal : 1
-  const rowHeights = idealHeights.map((h) => h * scale)
+  let rowHeights: number[]
+
+  if (scrollable) {
+    rowHeights = idealHeights
+  } else {
+    const metaBlock = rowCount * GALLERY_META_H
+    const rowGapsTotal = Math.max(0, rowCount - 1) * GALLERY_ROW_GAP
+    const imageBudget = height - metaBlock - rowGapsTotal
+
+    if (imageBudget <= 0) return null
+
+    const scale =
+      idealTotal > imageBudget ? imageBudget / idealTotal : 1
+    rowHeights = idealHeights.map((h) => h * scale)
+  }
+
   if (rowHeights.some((h) => h <= 0)) return null
 
   const packedRows: PackedRowLayout[] = rows.map((row, rowIndex) => {
@@ -142,12 +151,20 @@ function pickPackedLayout(
   width: number,
   height: number,
   maxPerRow?: number,
+  scrollable = false,
 ) {
   if (maxPerRow != null) {
-    return computePackedGalleryLayout(items, aspects, width, height, maxPerRow)
+    return computePackedGalleryLayout(
+      items,
+      aspects,
+      width,
+      height,
+      maxPerRow,
+      scrollable,
+    )
   }
 
-  const candidates = [5, 4, 3]
+  const candidates = scrollable ? [4, 3] : [5, 4, 3]
   let best: PackedGalleryLayout | null = null
   let bestHeight = -1
 
@@ -158,6 +175,7 @@ function pickPackedLayout(
       width,
       height,
       candidate,
+      scrollable,
     )
     if (!layout) continue
     const visual = packedVisualHeight(layout)
@@ -169,7 +187,14 @@ function pickPackedLayout(
 
   return (
     best ??
-    computePackedGalleryLayout(items, aspects, width, height, MAX_PER_ROW)
+    computePackedGalleryLayout(
+      items,
+      aspects,
+      width,
+      height,
+      MAX_PER_ROW,
+      scrollable,
+    )
   )
 }
 
@@ -179,9 +204,18 @@ export function useGalleryPackedLayout(
   width: number,
   height: number,
   maxPerRow?: number,
+  scrollable = false,
 ) {
   return useMemo(
-    () => pickPackedLayout(items, aspects, width, height, maxPerRow),
-    [items, aspects, width, height, maxPerRow],
+    () =>
+      pickPackedLayout(
+        items,
+        aspects,
+        width,
+        height,
+        maxPerRow,
+        scrollable,
+      ),
+    [items, aspects, width, height, maxPerRow, scrollable],
   )
 }

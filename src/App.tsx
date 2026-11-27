@@ -35,7 +35,6 @@ function App() {
             title="Illustrations"
             intro="Personal and client work — inks, characters, editorial."
             items={GALLERIES.illustrations}
-            pageSize={5}
           />
         )
       case 'models3d':
@@ -45,8 +44,6 @@ function App() {
             title="3D Models"
             intro="Props, materials, and environment blocks."
             items={GALLERIES.models3d}
-            pageSize={5}
-            maxPages={3}
           />
         )
       case 'graphic':
@@ -56,7 +53,6 @@ function App() {
             title="Graphic Design"
             intro="Print, identity, and layout experiments."
             items={GALLERIES.graphic}
-            pageSize={4}
             maxPerRow={3}
           />
         )

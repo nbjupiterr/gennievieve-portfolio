@@ -11,6 +11,8 @@ type GalleryPanelProps = {
   title: string
   intro: string
   items: GalleryItem[]
+  /** When true (default), show all items in a scrollable grid. */
+  scrollable?: boolean
   pageSize?: number
   /** Split items evenly across N pages (e.g. 17 → 6, 6, 5 when set to 3). */
   balancedPages?: number
@@ -24,16 +26,21 @@ export function GalleryPanel({
   title,
   intro,
   items,
+  scrollable = true,
   pageSize = DEFAULT_PAGE_SIZE,
   balancedPages,
   maxPages,
   maxPerRow,
 }: GalleryPanelProps) {
-  const { page, setPage, pageCount, slice } = usePagination(
+  const listPageSize = scrollable
+    ? Math.max(items.length, 1)
+    : pageSize
+
+  const { slice } = usePagination(
     items,
-    pageSize,
-    balancedPages,
-    maxPages,
+    listPageSize,
+    scrollable ? undefined : balancedPages,
+    scrollable ? undefined : maxPages,
   )
   const [activeItem, setActiveItem] = useState<GalleryItem | null>(null)
   const gridRef = useRef<HTMLDivElement>(null)
@@ -47,10 +54,14 @@ export function GalleryPanel({
     gridSize.width,
     gridSize.height,
     maxPerRow,
+    scrollable,
   )
 
   const layoutReady =
-    aspectsReady && layout != null && gridSize.width > 0 && gridSize.height > 0
+    aspectsReady &&
+    layout != null &&
+    gridSize.width > 0 &&
+    (scrollable || (gridSize.height > 0))
 
   useEffect(() => {
     const node = gridRef.current
@@ -65,7 +76,7 @@ export function GalleryPanel({
     const observer = new ResizeObserver(update)
     observer.observe(node)
     return () => observer.disconnect()
-  }, [page])
+  }, [items.length, scrollable])
 
   return (
     <div className="panel gallery-panel">
@@ -74,37 +85,13 @@ export function GalleryPanel({
           <h2>{title}</h2>
           <p>{intro}</p>
         </div>
-        {pageCount > 1 ? (
-          <nav
-            className="gallery-panel__nav"
-            aria-label={`${title} samples`}
-          >
-            <button
-              type="button"
-              className="gallery-panel__nav-btn"
-              disabled={page === 0}
-              onClick={() => setPage(page - 1)}
-            >
-              Prev
-            </button>
-            <span className="gallery-panel__nav-status" aria-live="polite">
-              {page + 1} / {pageCount}
-            </span>
-            <button
-              type="button"
-              className="gallery-panel__nav-btn"
-              disabled={page === pageCount - 1}
-              onClick={() => setPage(page + 1)}
-            >
-              Next
-            </button>
-          </nav>
-        ) : null}
       </header>
 
       <div
         ref={gridRef}
         className={`gallery-grid${
+          scrollable ? ' gallery-grid--scrollable' : ''
+        }${
           layoutReady ? ' gallery-grid--packed gallery-grid--ready' : ''
         }${!layoutReady ? ' gallery-grid--loading' : ''}`}
       >

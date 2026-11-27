@@ -860,6 +860,14 @@
   gap: 8px;
 }
 
+.gallery-grid--scrollable {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 2px;
+}
+
 .gallery-grid--loading {
   justify-content: center;
   align-items: center;
