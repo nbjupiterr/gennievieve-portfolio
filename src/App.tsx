@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useDragOffset } from './hooks/useDragOffset'
-import { GALLERIES, PROFILE, TABS, UPDATE_LOG } from './data/site'
+import { useMatchSideRailHeight } from './hooks/useMatchSideRailHeight'
+import {
+  GALLERIES,
+  PROFILE,
+  RESUME_PDF,
+  TABS,
+  UPDATE_LOG,
+} from './data/site'
 import { SocialIcon } from './components/SocialIcon'
 import { TabStrip } from './components/TabStrip'
 import { Window } from './components/Window'
@@ -82,9 +89,13 @@ function App() {
     }
   }, [popupTab])
 
+  const [columnsEl, setColumnsEl] = useState<HTMLDivElement | null>(null)
+  useMatchSideRailHeight(columnsEl)
+
   return (
     <div className="desktop">
       <div className="desktop__layout">
+        <div ref={setColumnsEl} className="desktop__columns">
         <Window title="portfolio" className="desktop__main" showControls>
           <div className="tab-shell main-fit">
             <TabStrip tabs={TABS} active={activeTab} onSelect={openTab} />
@@ -140,6 +151,7 @@ function App() {
             </div>
           </Window>
         </aside>
+        </div>
       </div>
 
       <div className="desktop__dock">
@@ -162,16 +174,23 @@ function App() {
 
         <Window title="info…" className="dock-window dock-window--wide">
           <p className="dock-note">
-            Designer · illustrator · front-end. Quezon City — building in
-            monochrome, rounded chrome, and soft shadows.
+            Digital artist · UI · front-end. Hytec 3D intern · 100+ commissions ·
+            BS IT at QCU.
           </p>
         </Window>
 
-        <Window title="status" className="dock-window">
-          <p className="dock-status">
-            <span className="dock-status__dot" aria-hidden="true" />
-            Open for work
-          </p>
+        <Window
+          title="Begonia_Gennievieve_Resume.pdf"
+          className="dock-window"
+        >
+          <a
+            className="dock-status"
+            href={RESUME_PDF}
+            target="_blank"
+            rel="noreferrer"
+          >
+            View résumé
+          </a>
         </Window>
       </div>
 

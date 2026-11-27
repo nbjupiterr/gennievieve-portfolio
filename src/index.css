@@ -51,7 +51,7 @@ body {
   min-height: 100%;
 }
 
-@media (min-width: 900px) and (min-height: 520px) {
+@media (min-width: 900px) and (min-height: 520px) and (max-height: 820px) {
   html,
   body,
   #root {
@@ -66,9 +66,23 @@ body {
   body,
   #root {
     height: auto;
-    min-height: 100%;
+    min-height: auto;
     overflow-x: hidden;
     overflow-y: auto;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 821px) {
+  html,
+  body,
+  #root {
+    height: auto;
+    min-height: auto;
+  }
+
+  body,
+  #root {
+    background: var(--canvas);
   }
 }
 

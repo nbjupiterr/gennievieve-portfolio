@@ -9,19 +9,27 @@ export const TABS: TabMeta[] = [
 ]
 
 export const PROFILE: Profile = {
-  name: 'Gennievieve Begonia',
+  name: 'Gennievieve Cerafica Begonia',
   handle: '@gennievievebegonia',
-  handleUrl: 'https://www.linkedin.com/in/gennievievebegonia/',
-  role: 'Designer · Illustrator · Developer',
+  handleUrl: 'https://www.linkedin.com/in/gennievieve-begonia-a07402410/',
+  role: 'Digital Artist · UI Design · Front-end Developer',
   location: 'Quezon City, Philippines',
   timeZoneIana: 'Asia/Manila',
   timeZoneLabel: 'GMT+8',
-  bio: `Lorem ipsum filler for now. Swap this in src/data/site.ts with your real about text — 
-short lines, tags, and links work best in this layout.`,
+  bio: `Digital artist, UI designer, and front-end developer with 100+ illustration commissions and internship experience in 3D modeling (SketchUp) and graphic design at Hytec Power Inc. I ship responsive sites with HTML, CSS, TypeScript, and Next.js, and design flows in Figma.`,
   avatarUrl: '/1by1.png',
   avatarIdleUrl: '/profile-idle.png',
   bannerUrl: '/cover.jpeg',
-  tags: ['illustration', '3d', 'print', 'ui', 'front-end'],
+  tags: [
+    'digital-art',
+    'illustration',
+    'ui-design',
+    'front-end',
+    'sketchup',
+    'figma',
+    'typescript',
+    'next.js',
+  ],
   links: [
     {
       label: 'Email',
@@ -35,11 +43,14 @@ short lines, tags, and links work best in this layout.`,
     },
     {
       label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/gennievievebegonia/',
+      href: 'https://www.linkedin.com/in/gennievieve-begonia-a07402410/',
       icon: 'linkedin',
     },
   ],
 }
+
+/** Served from /public — Begonia_Gennievieve_Resume.pdf */
+export const RESUME_PDF = '/resume.pdf'
 
 function publicAsset(folder: string, filename: string) {
   return `/${folder}/${encodeURIComponent(filename)}`
@@ -136,7 +147,7 @@ export const GALLERIES: Record<
 }
 
 export const UPDATE_LOG = [
+  { date: '27/11/26', text: 'Profile + résumé synced to Begonia_Gennievieve_Resume.pdf.' },
   { date: '26/11/26', text: 'Site shell + tab panels initialized.' },
-  { date: '15/05/26', text: 'nanananana' },
   { date: '01/01/26', text: 'Grid desktop background tuned.' },
 ]
