@@ -65,10 +65,10 @@ export type NowPlaying = {
 }
 
 export const NOW_PLAYING: NowPlaying = {
-  playlistTitle: 'focus',
+  playlistTitle: 'am',
   spotifyEmbedSrc:
-    'https://open.spotify.com/embed/album/3YQA0MVV7U5puzsxGSOhlU?utm_source=generator&theme=0',
-  href: 'https://open.spotify.com/album/3YQA0MVV7U5puzsxGSOhlU',
+    'https://open.spotify.com/embed/album/78bpIziExqiI9qztvNFlQu?utm_source=generator&theme=0',
+  href: 'https://open.spotify.com/album/78bpIziExqiI9qztvNFlQu',
 }
 
 function publicAsset(folder: string, filename: string) {
