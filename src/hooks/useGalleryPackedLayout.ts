@@ -95,20 +95,19 @@ export function computePackedGalleryLayout(
 
   if (imageBudget <= 0) return null
 
-  let imageHeight = Number.POSITIVE_INFINITY
-  for (const row of rows) {
-    imageHeight = Math.min(
-      imageHeight,
-      maxImageHeightForWidth(row, aspects, width),
-    )
-  }
+  const idealHeights = rows.map((row) =>
+    maxImageHeightForWidth(row, aspects, width),
+  )
+  const idealTotal = idealHeights.reduce((sum, h) => sum + h, 0)
+  if (!Number.isFinite(idealTotal) || idealTotal <= 0) return null
 
-  const verticalCap = imageBudget / rowCount
-  imageHeight = Math.min(imageHeight, verticalCap)
+  const scale =
+    idealTotal > imageBudget ? imageBudget / idealTotal : 1
+  const rowHeights = idealHeights.map((h) => h * scale)
+  if (rowHeights.some((h) => h <= 0)) return null
 
-  if (!Number.isFinite(imageHeight) || imageHeight <= 0) return null
-
-  const packedRows: PackedRowLayout[] = rows.map((row) => {
+  const packedRows: PackedRowLayout[] = rows.map((row, rowIndex) => {
+    const imageHeight = rowHeights[rowIndex]
     const n = row.length
     const cards: PackedCardLayout[] = row.map((item) => {
       const aspect = aspects[item.thumbUrl] ?? 1
@@ -129,7 +128,7 @@ export function computePackedGalleryLayout(
   return {
     rows: packedRows,
     rowGap: GALLERY_ROW_GAP,
-    imageHeight,
+    imageHeight: Math.max(...rowHeights),
   }
 }
 
