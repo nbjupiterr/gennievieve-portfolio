@@ -7,10 +7,12 @@ export function HomeTools() {
       <ul className="home-tools__grid">
         {TOOL_APPS.map((tool) => (
           <li key={tool.id} className="home-tools__item">
-            <span className="home-tools__icon" title={tool.name}>
+            <button type="button" className="home-tools__icon" aria-label={tool.name}>
               <ToolIcon id={tool.id} />
-              <span className="visually-hidden">{tool.name}</span>
-            </span>
+              <span className="home-tools__tip" aria-hidden="true">
+                {tool.name}
+              </span>
+            </button>
           </li>
         ))}
       </ul>
