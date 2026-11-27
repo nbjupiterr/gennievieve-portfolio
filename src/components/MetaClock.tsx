@@ -5,6 +5,16 @@ type MetaClockProps = {
   label: string
 }
 
+function formatDate(date: Date, timeZone: string) {
+  return new Intl.DateTimeFormat('en-PH', {
+    timeZone,
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  }).format(date)
+}
+
 function formatTime(date: Date, timeZone: string) {
   return new Intl.DateTimeFormat('en-PH', {
     timeZone,
@@ -25,11 +35,13 @@ export function MetaClock({ timeZone, label }: MetaClockProps) {
     return () => window.clearInterval(id)
   }, [])
 
-  const display = formatTime(now, timeZone)
+  const dateDisplay = formatDate(now, timeZone)
+  const timeDisplay = formatTime(now, timeZone)
 
   return (
     <time className="meta-clock meta-clock--stacked" dateTime={now.toISOString()}>
-      <span className="meta-clock__time">{display}</span>
+      <span className="meta-clock__date">{dateDisplay}</span>
+      <span className="meta-clock__time">{timeDisplay}</span>
       <span className="meta-clock__zone">{label}</span>
     </time>
   )

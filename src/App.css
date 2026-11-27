@@ -1077,6 +1077,14 @@
   gap: 2px;
 }
 
+.meta-clock__date {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  opacity: 0.7;
+  line-height: 1.25;
+}
+
 .meta-clock__time {
   font-size: clamp(22px, 4.5vw, 28px);
   font-weight: 700;
