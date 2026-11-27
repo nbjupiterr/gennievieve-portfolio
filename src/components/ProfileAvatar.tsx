@@ -9,8 +9,10 @@ type ProfileAvatarProps = {
 /** Internal canvas px — displayed at 72×72 in CSS */
 const CANVAS_PX = 128
 /** Block size per frame (big → 1 = full res) */
-const DEPIXELATE_STEPS = [44, 32, 24, 18, 14, 10, 8, 6, 4, 3, 2, 1]
-const FRAME_MS = 48
+const DEPIXELATE_STEPS = [
+  48, 40, 32, 26, 22, 18, 15, 12, 10, 8, 7, 6, 5, 4, 3, 2, 1,
+]
+const FRAME_MS = 36
 
 type CoverCrop = {
   sx: number
@@ -64,6 +66,24 @@ function drawPixelatedFrame(
   ctx.drawImage(low, 0, 0, cols, rows, 0, 0, width, height)
 }
 
+function drawFullFrame(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  width: number,
+  height: number,
+) {
+  const { sx, sy, sw, sh } = coverCrop(
+    img.naturalWidth,
+    img.naturalHeight,
+    width,
+    height,
+  )
+
+  ctx.imageSmoothingEnabled = true
+  ctx.clearRect(0, 0, width, height)
+  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, width, height)
+}
+
 export function ProfileAvatar({ idleSrc, activeSrc, alt }: ProfileAvatarProps) {
   const rootRef = useRef<HTMLSpanElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -74,7 +94,7 @@ export function ProfileAvatar({ idleSrc, activeSrc, alt }: ProfileAvatarProps) {
 
   const [idleReady, setIdleReady] = useState(false)
   const [activeReady, setActiveReady] = useState(false)
-  const [phase, setPhase] = useState<'idle' | 'pixels' | 'sharp'>('idle')
+  const [phase, setPhase] = useState<'idle' | 'pixels' | 'hold'>('idle')
   const [reducedMotion, setReducedMotion] = useState(false)
 
   const clearTimers = useCallback(() => {
@@ -109,16 +129,26 @@ export function ProfileAvatar({ idleSrc, activeSrc, alt }: ProfileAvatarProps) {
     [clearTimers, drawStep],
   )
 
+  const holdSharpOnCanvas = useCallback(() => {
+    const canvas = canvasRef.current
+    const img = activeImgRef.current
+    if (!canvas || !img?.complete) return
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    drawFullFrame(ctx, img, CANVAS_PX, CANVAS_PX)
+    setPhase('hold')
+  }, [])
+
   const reveal = useCallback(() => {
     if (!activeReady) return
     if (reducedMotion) {
-      setPhase('sharp')
+      holdSharpOnCanvas()
       return
     }
     setPhase('pixels')
     drawStep(DEPIXELATE_STEPS[0]!)
-    runPixelSequence(DEPIXELATE_STEPS, () => setPhase('sharp'))
-  }, [activeReady, reducedMotion, drawStep, runPixelSequence])
+    runPixelSequence(DEPIXELATE_STEPS, () => holdSharpOnCanvas())
+  }, [activeReady, reducedMotion, drawStep, runPixelSequence, holdSharpOnCanvas])
 
   const conceal = useCallback(() => {
     if (!activeReady) {
@@ -207,15 +237,6 @@ export function ProfileAvatar({ idleSrc, activeSrc, alt }: ProfileAvatarProps) {
         height={96}
         draggable={false}
         onLoad={() => setIdleReady(true)}
-      />
-      <img
-        className="profile-avatar__sharp"
-        src={activeSrc}
-        alt=""
-        width={96}
-        height={96}
-        draggable={false}
-        aria-hidden="true"
       />
     </span>
   )

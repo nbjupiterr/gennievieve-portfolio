@@ -180,14 +180,14 @@
 }
 
 .profile-avatar__canvas,
-.profile-avatar__idle,
-.profile-avatar__sharp {
+.profile-avatar__idle {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
+  transition: opacity 0.2s ease-out;
 }
 
 .profile-avatar__canvas {
@@ -197,40 +197,25 @@
   pointer-events: none;
 }
 
+.profile-avatar--hold .profile-avatar__canvas {
+  image-rendering: auto;
+}
+
 .profile-avatar__idle {
   z-index: 2;
   image-rendering: pixelated;
   pointer-events: none;
-}
-
-.profile-avatar__sharp {
-  z-index: 1;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.profile-avatar--pixels .profile-avatar__canvas {
   opacity: 1;
 }
 
-.profile-avatar--pixels .profile-avatar__idle {
-  opacity: 0;
-}
-
-.profile-avatar--sharp .profile-avatar__canvas {
-  opacity: 0;
-}
-
-.profile-avatar--sharp .profile-avatar__sharp {
+.profile-avatar--pixels .profile-avatar__canvas,
+.profile-avatar--hold .profile-avatar__canvas {
   opacity: 1;
 }
 
-.profile-avatar--sharp .profile-avatar__idle {
+.profile-avatar--pixels .profile-avatar__idle,
+.profile-avatar--hold .profile-avatar__idle {
   opacity: 0;
-}
-
-.profile-avatar--idle .profile-avatar__idle {
-  opacity: 1;
 }
 
 .profile-avatar--loading .profile-avatar__idle {
