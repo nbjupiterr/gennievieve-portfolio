@@ -104,22 +104,22 @@ const ILLUSTRATION_WORKS: { file: string; title: string }[] = [
   { file: 'illus-9.jpg', title: 'Character Design' },
 ]
 
-const GRAPHIC_FILES = [
-  'graphic-1.png',
-  'graphic-2.webp',
-  'graphic-3.webp',
-  'graphic-4.webp',
-  'graphic-5.png',
-  'graphic-6.png',
+const GRAPHIC_WORKS: { file: string; title: string }[] = [
+  { file: 'graphic-1.png', title: 'Educational Tour Social Media Asset' },
+  { file: 'graphic-2.webp', title: 'Hytec Wuri Ad' },
+  { file: 'graphic-3.webp', title: 'Hytec Wuri Ad' },
+  { file: 'graphic-4.webp', title: 'Hytec Wuri Ad' },
+  { file: 'graphic-5.png', title: 'Cybertech Textbooks' },
+  { file: 'graphic-6.png', title: 'Cybertech Textbooks' },
 ]
 
-const UI_FRONT_END_FILES = [
-  '1-archie.png',
-  '2-gate-mcp-hero.png',
-  '3-comm-tracker.png',
-  '4-jupiter-portfolio.png',
-  '5-comm-tracker-user.png',
-  '6-aquivus.jpg',
+const UI_WORKS: { file: string; title: string }[] = [
+  { file: '1-archie.png', title: 'Q-Arch – Research Repository Hub' },
+  { file: '2-gate-mcp-hero.png', title: 'Gate-MCP – Limit Token Usage' },
+  { file: '3-comm-tracker.png', title: 'Orbit by Jupiter – Comission Tracker' },
+  { file: '4-jupiter-portfolio.png', title: 'Jupiter – Artist Portfolio' },
+  { file: '5-comm-tracker-user.png', title: 'Orbit by Jupiter – Client View' },
+  { file: '6-aquivus.jpg', title: 'Aquivus – Irrigation System' },
 ]
 
 const MODELS_3D_FILES = [
@@ -169,6 +169,18 @@ export const GALLERIES: Record<
     thumbUrl: publicAsset('illustrations', work.file),
   })),
   models3d: worksFromFiles('3d-models', MODELS_3D_FILES, '3d'),
-  graphic: worksFromFiles('graphic-design', GRAPHIC_FILES, 'gd'),
-  ui: worksFromFiles('ui:front-end', UI_FRONT_END_FILES, 'ui'),
+  graphic: GRAPHIC_WORKS.map((work, index) => ({
+    id: `gd-${index + 1}`,
+    title: work.title,
+    year: '2025',
+    tags: [],
+    thumbUrl: publicAsset('graphic-design', work.file),
+  })),
+  ui: UI_WORKS.map((work, index) => ({
+    id: `ui-${index + 1}`,
+    title: work.title,
+    year: '2025',
+    tags: [],
+    thumbUrl: publicAsset('ui:front-end', work.file),
+  })),
 }
