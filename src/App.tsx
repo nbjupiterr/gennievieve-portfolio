@@ -156,8 +156,8 @@ function App() {
 
         <Window title="info…" className="dock-window dock-window--wide">
           <p className="dock-note">
-            Digital artist · UI · front-end. Hytec 3D intern · 100+ commissions ·
-            BS IT at QCU.
+            Digital artist · UI · Front-End. Hytec Multimedia Intern · Freelancer
+            · BS IT at QCU.
           </p>
         </Window>
 
