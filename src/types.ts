@@ -29,6 +29,11 @@ export type Profile = {
   role: string
   location: string
   university: string
+  year: string
+  email: string
+  phone: string
+  phoneTel: string
+  status: string
   timeZoneIana: string
   timeZoneLabel: string
   bio: string

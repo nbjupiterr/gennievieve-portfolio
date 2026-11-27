@@ -50,38 +50,58 @@ export function HomePanel() {
                   <th scope="row">univ</th>
                   <td>{PROFILE.university}</td>
                 </tr>
+                <tr>
+                  <th scope="row">year</th>
+                  <td>{PROFILE.year}</td>
+                </tr>
+                <tr>
+                  <th scope="row">mail</th>
+                  <td>
+                    <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">phone</th>
+                  <td>
+                    <a href={`tel:${PROFILE.phoneTel}`}>{PROFILE.phone}</a>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">status</th>
+                  <td>{PROFILE.status}</td>
+                </tr>
               </tbody>
             </table>
           </div>
 
           <p className="home-panel__bio">{PROFILE.bio}</p>
 
-          <div className="tag-row">
-            {PROFILE.tags.map((tag) => (
-              <span key={tag} className="tag-chip">
-                {tag}
-              </span>
-            ))}
-          </div>
+          <div className="home-panel__about-foot">
+            <div className="tag-row">
+              {PROFILE.tags.map((tag) => (
+                <span key={tag} className="tag-chip">
+                  {tag}
+                </span>
+              ))}
+            </div>
 
-          <ul className="link-list">
-            {PROFILE.links.map((link) => (
-              <li key={link.href}>
-                <a
-                  className="link-pill"
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+            <ul className="link-list">
+              {PROFILE.links.map((link) => (
+                <li key={link.href}>
+                  <a
+                    className="link-pill"
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
-
-      <p className="home-panel__footer">© 2026</p>
     </div>
   )
 }
