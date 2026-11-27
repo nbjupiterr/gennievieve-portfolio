@@ -18,14 +18,12 @@
 
 html {
   -webkit-font-smoothing: antialiased;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
 }
 
 body {
   margin: 0;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
   font-family: 'IBM Plex Mono', ui-monospace, monospace;
   font-size: 14px;
   line-height: 1.45;
@@ -34,8 +32,16 @@ body {
 }
 
 #root {
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
+}
+
+@media (min-width: 900px) and (min-height: 520px) {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
 }
 
 img {

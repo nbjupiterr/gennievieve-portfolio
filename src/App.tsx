@@ -58,7 +58,7 @@ function App() {
     <div className="desktop">
       <div className="desktop__layout">
         <Window title="Gennievieve's Portfolio" className="desktop__main" showControls>
-          <div className="tab-shell">
+          <div className="tab-shell main-fit">
             <TabStrip tabs={TABS} active={activeTab} onSelect={setActiveTab} />
             <div
               className="tab-panel"
