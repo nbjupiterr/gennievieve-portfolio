@@ -16,6 +16,8 @@ type GalleryPanelProps = {
   balancedPages?: number
   /** Cap page count; last page may include more than pageSize items. */
   maxPages?: number
+  /** Max tiles per packed row (default 4). */
+  maxPerRow?: number
 }
 
 export function GalleryPanel({
@@ -25,6 +27,7 @@ export function GalleryPanel({
   pageSize = DEFAULT_PAGE_SIZE,
   balancedPages,
   maxPages,
+  maxPerRow,
 }: GalleryPanelProps) {
   const { page, setPage, pageCount, slice } = usePagination(
     items,
@@ -43,6 +46,7 @@ export function GalleryPanel({
     aspects,
     gridSize.width,
     gridSize.height,
+    maxPerRow,
   )
 
   const aspectsReady =
@@ -124,10 +128,7 @@ export function GalleryPanel({
                     className="gallery-card__open"
                     onClick={() => setActiveItem(item)}
                   >
-                    <span
-                      className="gallery-card__media"
-                      style={{ height: imageHeight }}
-                    >
+                    <span className="gallery-card__media">
                       <img
                         src={item.thumbUrl}
                         alt={item.title}
@@ -136,10 +137,11 @@ export function GalleryPanel({
                         loading="lazy"
                         decoding="async"
                       />
-                    </span>
-                    <span className="gallery-card__meta">
-                      <strong>{item.title}</strong>
-                      <span>{item.year}</span>
+                      <span className="gallery-card__overlay" aria-hidden="true">
+                        <span className="gallery-card__overlay-title">
+                          {item.title}
+                        </span>
+                      </span>
                     </span>
                   </button>
                 </li>
@@ -162,10 +164,11 @@ export function GalleryPanel({
                       loading="lazy"
                       decoding="async"
                     />
-                  </span>
-                  <span className="gallery-card__meta">
-                    <strong>{item.title}</strong>
-                    <span>{item.year}</span>
+                    <span className="gallery-card__overlay" aria-hidden="true">
+                      <span className="gallery-card__overlay-title">
+                        {item.title}
+                      </span>
+                    </span>
                   </span>
                 </button>
               </li>

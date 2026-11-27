@@ -43,6 +43,8 @@ function App() {
             title="Graphic Design"
             intro="Print, identity, and layout experiments."
             items={GALLERIES.graphic}
+            pageSize={4}
+            maxPerRow={3}
           />
         )
       case 'ui':
@@ -52,6 +54,7 @@ function App() {
             title="UI / Front-end Design"
             intro="Interfaces, flows, and design systems."
             items={GALLERIES.ui}
+            maxPerRow={3}
           />
         )
       default:

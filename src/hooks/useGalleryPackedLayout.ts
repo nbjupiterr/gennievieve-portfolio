@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import type { GalleryItem } from '../types'
 
-export const GALLERY_META_H = 30
+export const GALLERY_META_H = 0
 export const GALLERY_COL_GAP = 4
 export const GALLERY_ROW_GAP = 8
 const MAX_PER_ROW = 4
@@ -47,6 +47,17 @@ function chunkRows<T>(items: T[], maxPerRow: number): T[][] {
   for (let i = 0; i < n; i += maxPerRow) {
     rows.push(items.slice(i, i + maxPerRow))
   }
+
+  // 6-up grids read taller as 3+3, not 4+2.
+  if (
+    rows.length === 2 &&
+    rows[0].length === maxPerRow &&
+    rows[1].length === 2
+  ) {
+    const half = n / 2
+    return [items.slice(0, half), items.slice(half)]
+  }
+
   return rows
 }
 
@@ -71,10 +82,11 @@ export function computePackedGalleryLayout(
   aspects: Record<string, number>,
   width: number,
   height: number,
+  maxPerRow = MAX_PER_ROW,
 ): PackedGalleryLayout | null {
   if (width <= 0 || height <= 0 || items.length === 0) return null
 
-  const rows = chunkRows(items, MAX_PER_ROW)
+  const rows = chunkRows(items, maxPerRow)
   const rowCount = rows.length
 
   const metaBlock = rowCount * GALLERY_META_H
@@ -126,9 +138,10 @@ export function useGalleryPackedLayout(
   aspects: Record<string, number>,
   width: number,
   height: number,
+  maxPerRow?: number,
 ) {
   return useMemo(
-    () => computePackedGalleryLayout(items, aspects, width, height),
-    [items, aspects, width, height],
+    () => computePackedGalleryLayout(items, aspects, width, height, maxPerRow),
+    [items, aspects, width, height, maxPerRow],
   )
 }
