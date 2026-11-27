@@ -11,7 +11,9 @@
 @media (min-width: 900px) and (min-height: 520px) {
   .desktop {
     height: 100%;
-    overflow: hidden;
+    overflow: visible;
+    padding-bottom: calc(clamp(14px, 2.5vh, 24px) + var(--shadow-bleed));
+    gap: 14px;
   }
 }
 
@@ -63,10 +65,13 @@
   flex-shrink: 0;
   gap: var(--space-gap);
   max-width: 1180px;
-  margin: 0 auto;
+  margin: calc(-0.5 * var(--shadow-bleed)) auto 0;
   grid-template-columns: minmax(0, 1fr);
-  padding: 4px 6px var(--shadow-bleed);
+  padding: 0 6px var(--shadow-bleed);
   box-sizing: border-box;
+  overflow: visible;
+  position: relative;
+  z-index: 1;
 }
 
 @media (min-width: 640px) {
