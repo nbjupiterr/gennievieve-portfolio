@@ -96,6 +96,12 @@ body {
   }
 }
 
+@media (max-width: 899px) {
+  :root {
+    --space-gap: 14px;
+  }
+}
+
 img {
   max-width: 100%;
   display: block;
