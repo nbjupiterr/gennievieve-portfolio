@@ -86,6 +86,16 @@ body {
   }
 }
 
+@media (min-width: 900px) {
+  body {
+    font-size: 14.5px;
+  }
+
+  :root {
+    --space-gap: 19px;
+  }
+}
+
 img {
   max-width: 100%;
   display: block;
