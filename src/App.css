@@ -99,12 +99,14 @@
 
 .os-window__controls {
   display: flex;
+  align-items: center;
   gap: 6px;
 }
 
 .os-btn {
-  width: 14px;
-  height: 14px;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
   border: none;
   border-radius: var(--radius-pill);
   display: inline-block;
@@ -113,15 +115,15 @@
 }
 
 .os-btn--close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
   background: var(--on-accent);
   color: var(--accent);
-  font-size: 11px;
-  line-height: 1;
-  font-weight: 700;
-  font-family: var(--font-body);
+}
+
+.os-btn__x {
+  display: block;
 }
 
 .os-window.desktop__main {

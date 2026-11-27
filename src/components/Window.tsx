@@ -28,7 +28,20 @@ export function Window({
             <span className="os-btn os-btn--min" title="Minimize" />
             <span className="os-btn os-btn--max" title="Maximize" />
             <span className="os-btn os-btn--close" title="Close">
-              ×
+              <svg
+                className="os-btn__x"
+                viewBox="0 0 10 10"
+                width="7"
+                height="7"
+                aria-hidden="true"
+              >
+                <path
+                  d="M1 1 9 9M9 1 1 9"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+              </svg>
             </span>
           </div>
         )}
