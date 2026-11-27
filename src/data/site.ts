@@ -92,16 +92,16 @@ function worksFromFiles(
   }))
 }
 
-const ILLUSTRATION_FILES = [
-  'illus-1.jpg',
-  'illus-2.jpg',
-  'illus-3.jpg',
-  'illus-4.jpg',
-  'illus-5.jpg',
-  'illus-6.jpg',
-  'illus-7.jpg',
-  'illus-8.jpg',
-  'illus-9.jpg',
+const ILLUSTRATION_WORKS: { file: string; title: string }[] = [
+  { file: 'illus-1.jpg', title: 'Personal Illustration' },
+  { file: 'illus-2.jpg', title: 'Commissioned Art' },
+  { file: 'illus-3.jpg', title: 'Commissioned Art' },
+  { file: 'illus-4.jpg', title: 'Commissioned Art' },
+  { file: 'illus-5.jpg', title: 'Commissioned Art' },
+  { file: 'illus-6.jpg', title: 'Commissioned Art' },
+  { file: 'illus-7.jpg', title: 'Commissioned Art' },
+  { file: 'illus-8.jpg', title: 'Character Design' },
+  { file: 'illus-9.jpg', title: 'Character Design' },
 ]
 
 const GRAPHIC_FILES = [
@@ -161,7 +161,13 @@ export const GALLERIES: Record<
   Exclude<import('../types').TabId, 'home'>,
   GalleryItem[]
 > = {
-  illustrations: worksFromFiles('illustrations', ILLUSTRATION_FILES, 'ill'),
+  illustrations: ILLUSTRATION_WORKS.map((work, index) => ({
+    id: `ill-${index + 1}`,
+    title: work.title,
+    year: '2025',
+    tags: [],
+    thumbUrl: publicAsset('illustrations', work.file),
+  })),
   models3d: worksFromFiles('3d-models', MODELS_3D_FILES, '3d'),
   graphic: worksFromFiles('graphic-design', GRAPHIC_FILES, 'gd'),
   ui: worksFromFiles('ui:front-end', UI_FRONT_END_FILES, 'ui'),
